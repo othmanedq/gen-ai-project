@@ -88,4 +88,5 @@ class Assistant:
                     not rag.valid, rag.tokens_in, rag.tokens_out, rag.retrieval_s + rag.generation_s)
         reason = "final_answer" if rag.valid else "sortie_non_valide"
         return AgentResult(question, rag.answer, rag.cited_docs, "moyenne", reason, 1, [step], events,
-                           rag.tokens_in, rag.tokens_out, 0.0, rag.theoretical_cost_usd)
+                           rag.tokens_in, rag.tokens_out, 0.0, rag.theoretical_cost_usd,
+                           retrieved_docs=rag.retrieved_docs)

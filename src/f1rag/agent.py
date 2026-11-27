@@ -119,6 +119,7 @@ class AgentResult:
     theoretical_cost_usd: float = 0.0
     forced_final: bool = False          # vrai si on a dû forcer la conclusion après un appel répété
     route: str = "agent"               # « agent » ou « rag » : chemin choisi par l'aiguilleur (assistant.py)
+    retrieved_docs: list[str] = field(default_factory=list)   # doc_id retrouvés par la recherche, dans l'ordre du classement
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -198,6 +199,7 @@ class Agent:
             result.tokens_in += rag_call.tokens_in
             result.tokens_out += rag_call.tokens_out
             result.theoretical_cost_usd += rag_call.theoretical_cost_usd
+        result.retrieved_docs = list(dict.fromkeys(doc for call in self.toolbox.rag_calls for doc in call.retrieved_docs))
         result.guardrail_events = list(self.toolbox.events)
         result.latency_s = time.perf_counter() - start
         return result

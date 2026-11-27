@@ -164,7 +164,7 @@ class RagPipeline:
             answer=render(parsed) if parsed else "Réponse non valide : les citations n'ont pas pu être vérifiées.",
             abstained=bool(parsed and parsed.abstention), valid=parsed is not None, attempts=len(responses),
             cited_docs=list(dict.fromkeys(hits[n - 1].doc_id for n in cited)),
-            retrieved_docs=list(dict.fromkeys(hit.doc_id for hit in hits)),
+            retrieved_docs=list(dict.fromkeys(hit.doc_id for hit in found)),   # ordre du classement, pas du prompt
             sources=[{"n": n, "doc_id": h.doc_id, "title": h.title, "section": h.section, "url": h.url,
                       "text": h.text} for n, h in enumerate(hits, start=1)],
             tokens_in=sum(r.tokens_in for r in responses), tokens_out=sum(r.tokens_out for r in responses),
