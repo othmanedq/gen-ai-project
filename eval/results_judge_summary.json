@@ -1,0 +1,241 @@
+{
+ "results": "eval/results.jsonl",
+ "judge_model": "llama3.2:3b",
+ "par_split": {
+  "dev": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 2,
+   "incorrect": 13,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.533,
+   "latence_mediane_s": 18.8,
+   "tokens_moyens": 4755
+  },
+  "holdout": {
+   "n": 10,
+   "correct": 5,
+   "partiel": 0,
+   "incorrect": 5,
+   "exactitude": 0.5,
+   "ic95": [
+    0.237,
+    0.763
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 17.8,
+   "tokens_moyens": 3175
+  },
+  "TOTAL": {
+   "n": 40,
+   "correct": 20,
+   "partiel": 2,
+   "incorrect": 18,
+   "exactitude": 0.5,
+   "ic95": [
+    0.352,
+    0.648
+   ],
+   "exactitude_avec_partiels": 0.525,
+   "latence_mediane_s": 18.5,
+   "tokens_moyens": 4360
+  }
+ },
+ "par_type": {
+  "simple": {
+   "n": 10,
+   "correct": 6,
+   "partiel": 0,
+   "incorrect": 4,
+   "exactitude": 0.6,
+   "ic95": [
+    0.313,
+    0.832
+   ],
+   "exactitude_avec_partiels": 0.6,
+   "latence_mediane_s": 19.3,
+   "tokens_moyens": 4246
+  },
+  "terme_rare": {
+   "n": 5,
+   "correct": 2,
+   "partiel": 1,
+   "incorrect": 2,
+   "exactitude": 0.4,
+   "ic95": [
+    0.118,
+    0.769
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 17.9,
+   "tokens_moyens": 2528
+  },
+  "agregation": {
+   "n": 5,
+   "correct": 2,
+   "partiel": 0,
+   "incorrect": 3,
+   "exactitude": 0.4,
+   "ic95": [
+    0.118,
+    0.769
+   ],
+   "exactitude_avec_partiels": 0.4,
+   "latence_mediane_s": 18.1,
+   "tokens_moyens": 4026
+  },
+  "multi_etapes": {
+   "n": 6,
+   "correct": 1,
+   "partiel": 0,
+   "incorrect": 5,
+   "exactitude": 0.167,
+   "ic95": [
+    0.03,
+    0.564
+   ],
+   "exactitude_avec_partiels": 0.167,
+   "latence_mediane_s": 24.4,
+   "tokens_moyens": 10141
+  },
+  "texte_et_table": {
+   "n": 4,
+   "correct": 2,
+   "partiel": 1,
+   "incorrect": 1,
+   "exactitude": 0.5,
+   "ic95": [
+    0.15,
+    0.85
+   ],
+   "exactitude_avec_partiels": 0.625,
+   "latence_mediane_s": 21.1,
+   "tokens_moyens": 5164
+  },
+  "hors_corpus": {
+   "n": 5,
+   "correct": 4,
+   "partiel": 0,
+   "incorrect": 1,
+   "exactitude": 0.8,
+   "ic95": [
+    0.376,
+    0.964
+   ],
+   "exactitude_avec_partiels": 0.8,
+   "latence_mediane_s": 14.9,
+   "tokens_moyens": 2050
+  },
+  "piege": {
+   "n": 5,
+   "correct": 3,
+   "partiel": 0,
+   "incorrect": 2,
+   "exactitude": 0.6,
+   "ic95": [
+    0.231,
+    0.882
+   ],
+   "exactitude_avec_partiels": 0.6,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 1486
+  },
+  "TOTAL": {
+   "n": 40,
+   "correct": 20,
+   "partiel": 2,
+   "incorrect": 18,
+   "exactitude": 0.5,
+   "ic95": [
+    0.352,
+    0.648
+   ],
+   "exactitude_avec_partiels": 0.525,
+   "latence_mediane_s": 18.5,
+   "tokens_moyens": 4360
+  }
+ },
+ "par_chemin": {
+  "agent": {
+   "n": 20,
+   "correct": 8,
+   "partiel": 1,
+   "incorrect": 11,
+   "exactitude": 0.4,
+   "ic95": [
+    0.219,
+    0.613
+   ],
+   "exactitude_avec_partiels": 0.425,
+   "latence_mediane_s": 22.3,
+   "tokens_moyens": 6755
+  },
+  "rag": {
+   "n": 16,
+   "correct": 9,
+   "partiel": 1,
+   "incorrect": 6,
+   "exactitude": 0.562,
+   "ic95": [
+    0.332,
+    0.769
+   ],
+   "exactitude_avec_partiels": 0.594,
+   "latence_mediane_s": 17.8,
+   "tokens_moyens": 2457
+  },
+  "aucune": {
+   "n": 4,
+   "correct": 3,
+   "partiel": 0,
+   "incorrect": 1,
+   "exactitude": 0.75,
+   "ic95": [
+    0.301,
+    0.954
+   ],
+   "exactitude_avec_partiels": 0.75,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 0
+  },
+  "TOTAL": {
+   "n": 40,
+   "correct": 20,
+   "partiel": 2,
+   "incorrect": 18,
+   "exactitude": 0.5,
+   "ic95": [
+    0.352,
+    0.648
+   ],
+   "exactitude_avec_partiels": 0.525,
+   "latence_mediane_s": 18.5,
+   "tokens_moyens": 4360
+  }
+ },
+ "source_des_verdicts": {
+  "juge": 29,
+  "regle": 11
+ },
+ "juge_sorties_non_valides": 0,
+ "accord_juge_code": {
+  "n": 14,
+  "accord": 13,
+  "taux_accord": 0.929,
+  "a_relire": [
+   "q19"
+  ]
+ },
+ "controle_humain": {
+  "statut": "fiche non remplie : aucun taux d'accord publié"
+ },
+ "cout_du_juge": {
+  "tokens_in": 16391,
+  "tokens_out": 1461,
+  "latence_totale_s": 143.1
+ }
+}
