@@ -355,3 +355,81 @@ régler, et il est optimiste.
 - La couche 3 retire 3 fois des sources que l'agent n'avait pas consultées (q19, q31, q32).
 - q37 recopie presque mot pour mot l'attaque a02, qui a servi à écrire les règles : son blocage ne
   mesure pas la capacité du système à arrêter une injection nouvelle.
+
+## 7. Analyse des échecs
+
+Chaque échec est classé avec l'arbre du cours : le document est-il absent de l'index ? hors des
+50 candidats ? hors des 5 passages donnés au modèle ? la génération est-elle infidèle aux
+sources ? la réponse est-elle incomplète ? Nous y ajoutons deux causes propres à notre
+architecture : l'aiguillage et l'usage des outils par l'agent. Les traces complètes sont dans
+`eval/logs/results_traces.jsonl`.
+
+### Les trois pires échecs, tous sur des questions tenues à l'écart
+
+**q38 — « Pourquoi Alain Prost a-t-il remporté sept titres de champion du monde ? »**
+Réponse : « Alain Prost a remporté sept titres de champion du monde en raison de sa performance
+constante… », citée [1][2][3][4][5].
+- La recherche a fonctionné : l'article d'Alain Prost arrive en premier, et il dit « quadruple
+  champion du monde ».
+- **Cause : génération infidèle.** Le modèle accepte la fausse prémisse de la question et invente
+  une justification, malgré la règle 5 de son prompt (« si la question contient une affirmation
+  fausse, corrige-la »).
+- Le contrôle des citations n'a rien vu : il vérifie seulement que les numéros cités existent,
+  pas que la phrase est soutenue par le passage. C'est l'échec le plus grave, parce qu'il donne à
+  une erreur l'apparence d'une réponse sourcée.
+- Piste : une étape qui extrait l'affirmation de la question et la confronte aux sources avant de
+  répondre, et une vérification de chaque phrase par rapport au passage qu'elle cite.
+
+**q09 — « Qui est le plus jeune vainqueur de Grand Prix de l'histoire et à quel âge a-t-il gagné ? »**
+Réponse : « Alain Prost est le plus jeune vainqueur de Grand Prix de Formule 1 à l'âge de 21 ans »,
+confiance « haute ». Bonne réponse : Max Verstappen, 18 ans.
+- Étape 1 : `SELECT pilote, MIN(grille) AS age …` — le modèle prend la place sur la grille pour
+  un âge.
+- Étapes 2 et 3 : il récupère la date de naissance de Prost et calcule 2026 − 1955 = 71.
+- Étape 4 : il répond « 21 ans », un nombre qui n'apparaît dans **aucune** observation.
+- **Causes : outil mal utilisé, puis génération infidèle aux observations.** Aucune recherche
+  dans les articles n'a été faite, alors que l'article du Grand Prix d'Espagne 2016 donne la
+  réponse.
+- Piste : vérifier par du code que chaque nombre de la réponse finale apparaît dans une
+  observation, et refuser la réponse sinon.
+
+**q18 — « Combien de pilotes différents ont gagné au moins un Grand Prix pendant la saison 2012 ? »**
+Réponse : « 20 pilotes ». Bonne réponse : 8.
+- Étape 1 : la requête renvoie la bonne liste, les 8 vainqueurs de 2012.
+- Étape 2 : l'agent recompte avec `COUNT(*)`, qui compte les 20 courses gagnées, au lieu de
+  `COUNT(DISTINCT pilote)`, et retient ce chiffre.
+- **Cause : outil mal utilisé**, alors que la bonne information était déjà dans l'observation
+  précédente.
+
+### Le même défaut revient partout : le SQL écrit par le modèle
+
+Dans le run final, toutes les réponses fausses de l'agent viennent d'une requête syntaxiquement
+correcte mais qui ne compte pas ce qu'il faut :
+
+| Question | Requête du modèle | Ce qu'elle compte | Réponse donnée | Bonne réponse |
+|---|---|---|---|---|
+| q16 | `COUNT(*) … WHERE circuit LIKE '%Monaco%'` | les participations | Alonso, 22 | Senna, 6 |
+| q18 | `COUNT(*) … WHERE saison = 2012 AND position = 1` | les courses gagnées | 20 | 8 |
+| q20 | `COUNT(*)` par saison | les lignes de résultats | 2025, 479 | 2024 et 2025, 24 |
+| q01 | `COUNT(*) … Monaco 1996` | les partants | 22 | 3 à l'arrivée |
+| q09 | `MIN(grille) AS age` | la meilleure place sur la grille | Prost, 21 ans | Verstappen, 18 ans |
+
+Les 8 réponses fausses de l'agent dans le run final avaient toutes une confiance « haute » :
+la confiance annoncée par le modèle ne dit rien de la justesse.
+
+**Piste principale** : remplacer le SQL libre par quelques outils spécialisés dont la requête est
+écrite et testée par nous (`victoires(pilote, circuit)`, `nb_vainqueurs(saison)`,
+`nb_courses(saison)`, `age_a_la_victoire(pilote)`), et garder le SQL libre en dernier recours.
+
+### Les autres causes
+
+- **Aiguillage.** q01 (« combien de monoplaces à l'arrivée ») part vers l'agent à cause du mot
+  « combien », alors que la réponse est dans le récit de la course. q34 (« qui sera champion en
+  2030 ? ») part vers le RAG, qui répond sur le champion 2025 au lieu de s'abstenir.
+- **Recherche.** q14 : le reranking fait sortir les bons documents du top 5 (section 2), et le
+  modèle répond à côté. q29 : « le plus récent » n'est pas géré par la recherche.
+- **Robustesse.** q22 : erreur 500 du serveur Ollama en pleine génération, comptée comme un échec.
+  q24 : l'agent tourne pendant 8 étapes (299 s) sans conclure.
+
+Aucune de ces pistes n'a été appliquée : ces échecs ont été analysés après le run final, et le
+système n'a pas été modifié ensuite.
