@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1rag import config  # noqa: E402
 
 
-def preflight() -> list[str]:
+def preflight(model: str = config.GENERATOR_MODEL) -> list[str]:
     """Vérifie ce qu'il faut avant de lancer 40 questions ; renvoie la liste des problèmes."""
     problems = []
     chunks_path = config.PROCESSED_DIR / "chunks_contexte.parquet"
@@ -50,14 +50,14 @@ def preflight() -> list[str]:
     try:
         models = requests.get(f"{config.OLLAMA_HOST}/api/tags", timeout=5).json().get("models", [])
         names = {m.get("name", "") for m in models}
-        if config.GENERATOR_MODEL not in names and f"{config.GENERATOR_MODEL}:latest" not in names:
-            problems.append(f"Modèle {config.GENERATOR_MODEL} absent d'Ollama : ollama pull {config.GENERATOR_MODEL}")
+        if model not in names and f"{model}:latest" not in names:
+            problems.append(f"Modèle {model} absent d'Ollama : ollama pull {model}")
     except (requests.RequestException, ValueError):
         problems.append(f"Ollama ne répond pas sur {config.OLLAMA_HOST} : lancer l'application Ollama (ou `ollama serve`).")
     return problems
 
 
-def provenance() -> dict:
+def provenance(model: str = config.GENERATOR_MODEL) -> dict:
     """Relie les chiffres au code et au modèle exacts : commit git, modifications non commitées, empreinte du modèle."""
     root = Path(__file__).resolve().parents[1]
 
@@ -68,14 +68,13 @@ def provenance() -> dict:
             return ""
     try:
         models = requests.get(f"{config.OLLAMA_HOST}/api/tags", timeout=5).json().get("models", [])
-        digest = next((m.get("digest", "") for m in models if m.get("name") in
-                       (config.GENERATOR_MODEL, f"{config.GENERATOR_MODEL}:latest")), "")
+        digest = next((m.get("digest", "") for m in models if m.get("name") in (model, f"{model}:latest")), "")
     except (requests.RequestException, ValueError):
         digest = ""
     # Mesuré AVANT la boucle, et sans les fichiers non suivis : les résultats écrits ne rendent pas le code « sale ».
     return {"git_commit": git("rev-parse", "HEAD") or None,
             "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
-            "generator_digest": digest[:12] or None}
+            "generator": model, "generator_digest": digest[:12] or None}
 
 
 def load_questions(path: Path, split: str, limit: int | None) -> list[dict]:
@@ -146,7 +145,7 @@ def summarize(rows: list[dict]) -> dict:
                                               / max(len(searched), 1), 3),
                       "gold_cited": round(sum(bool(set(r["gold_docs"]) & set(r["cited_sources"])) for r in with_gold)
                                           / max(len(with_gold), 1), 3)},
-        "models": {"generator": config.GENERATOR_MODEL, "embeddings": config.EMBED_MODEL, "reranker": config.RERANK_MODEL},
+        "models": {"embeddings": config.EMBED_MODEL, "reranker": config.RERANK_MODEL},
     }
 
 
@@ -157,9 +156,12 @@ def main() -> None:
     parser.add_argument("--split", default="all", choices=["all", "dev", "holdout"],
                         help="all (défaut, commande du jury) inclut les questions tenues à l'écart")
     parser.add_argument("--limit", type=int, default=None, help="pour un essai rapide sur les N premières questions")
+    parser.add_argument("--model", default=config.GENERATOR_MODEL,
+                        help=f"modèle Ollama du générateur et de l'agent (défaut : {config.GENERATOR_MODEL}) ; "
+                             f"ex. {config.SMALL_MODEL} pour la comparaison petit / grand modèle")
     args = parser.parse_args()
 
-    problems = preflight()
+    problems = preflight(args.model)
     if problems:
         print("Impossible de lancer l'évaluation :\n- " + "\n- ".join(problems), file=sys.stderr)
         sys.exit(1)
@@ -170,13 +172,14 @@ def main() -> None:
         sys.exit(1)
 
     from f1rag.assistant import Assistant                     # import tardif : charge les modèles (lent)
+    from f1rag.llm import OllamaClient
 
-    print("Chargement des modèles et de l'index…", flush=True)
-    assistant = Assistant()
+    print(f"Chargement des modèles et de l'index (générateur : {args.model})…", flush=True)
+    assistant = Assistant(llm=OllamaClient(args.model))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "logs").mkdir(exist_ok=True)
     started = dt.datetime.now().isoformat(timespec="seconds")
-    origin = provenance()
+    origin = provenance(args.model)
     rows = []
     with (args.out / "results.jsonl").open("w", encoding="utf-8") as out, \
             (args.out / "logs" / "results_traces.jsonl").open("w", encoding="utf-8") as traces:
