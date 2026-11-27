@@ -89,3 +89,73 @@ chaque run n'aurait donc presque rien appris ; nous avons plutôt comparé des v
 
 Matériel : MacBook M1, 8 Go de mémoire. Embeddings et reranking sur le processeur, modèle de
 langage servi par Ollama.
+
+## 2. Recherche
+
+Mesurée sans modèle de langage par `eval/eval_retrieval.py`, au niveau des documents, sur les
+18 questions de réglage qui ont de vrais documents de référence (les questions « table » et hors
+corpus n'ont pas de document à retrouver).
+
+**Découpage.** Les 1 440 articles donnent 18 897 chunks : on coupe d'abord par section, puis par
+longueur (320 tokens au plus, 15 % de chevauchement), ce qui donne des chunks de 251 tokens en
+médiane. La variante « contexte » ajoute devant chaque chunk une ligne du type
+« Grand Prix : Grand Prix automobile de Monaco 1996 | saison 1996 | section : Course ».
+
+### Index tel qu'il est déployé (avec les 2 documents pièges)
+
+Fichier : `eval/retrieval_dev_avec_pieges_summary.json`. Latence par recherche sur le MacBook M1.
+
+| Chunks | Mode | Recall@5 | MRR | nDCG@5 | Latence |
+|---|---|---|---|---|---|
+| simple | BM25 | 0,833 | 0,587 | 0,623 | 0,04 s |
+| simple | dense | 0,583 | 0,547 | 0,532 | 0,06 s |
+| simple | hybride | 0,806 | 0,731 | 0,723 | 0,05 s |
+| simple | hybride + rerank | 0,861 | 0,629 | 0,664 | 1,60 s |
+| contexte | BM25 | 0,889 | 0,670 | 0,704 | 0,04 s |
+| contexte | dense | 0,639 | 0,604 | 0,597 | 0,05 s |
+| contexte | hybride | 0,833 | 0,669 | 0,685 | 0,05 s |
+| **contexte** | **hybride + rerank (retenu)** | **0,889** | **0,708** | **0,725** | **1,66 s** |
+
+Sans les documents pièges (mesure d'origine, `eval/retrieval_dev_summary.json`), le Recall@5 est
+strictement identique et le MRR un peu plus haut (0,745 pour le mode retenu). La différence vient
+uniquement de q27, q36 et q39 : un document piège y passe en première position, même après
+reranking. La recherche seule ne protège donc pas d'un document piégé ; c'est le filtre de la
+couche 2 des garde-fous qui l'écarte (section 6).
+
+### Ce que montrent ces chiffres
+
+- **Aucune différence n'est significative.** Bootstrap apparié sur le nDCG@5 (index déployé) :
+  hybride + rerank − BM25 = +0,021 [−0,113 ; +0,154] ; − dense = +0,128 [−0,087 ; +0,358] ;
+  − hybride = +0,040 [−0,117 ; +0,211] ; chunks contexte − simple = +0,061 [−0,051 ; +0,201].
+  Avec 18 questions, tous les intervalles contiennent 0.
+- **BM25 seul fait aussi bien que le pipeline complet**, 40 fois plus vite. C'est cohérent avec le
+  corpus : les questions contiennent presque toujours des noms propres et des années, que la
+  recherche par mots exacts trouve très bien. La recherche dense seule est nettement en dessous
+  (0,639 de Recall@5).
+- Nous gardons l'hybride avec reranking parce que le sujet le demande et qu'il couvre les
+  reformulations sans mots communs, mais nos données ne prouvent pas qu'il est meilleur ici.
+- La ligne de contexte aide un peu dans tous les modes (+0,028 à +0,056 de Recall@5), sans que ce
+  soit significatif.
+
+### Recall@5 par type de question (chunks contexte)
+
+| Type | BM25 | dense | hybride | hybride + rerank |
+|---|---|---|---|---|
+| simple | 1,00 | 0,75 | 1,00 | 1,00 |
+| termes rares | 0,83 | 0,50 | 0,83 | 0,83 |
+| multi-étapes | 0,83 | 0,33 | 0,50 | 0,83 |
+| texte et table | 0,50 | 0,50 | 0,50 | 0,50 |
+| pièges | 1,00 | 1,00 | 1,00 | 1,00 |
+
+### Les trois questions où il manque un document (mode retenu)
+
+- **q15** (Tyrrell à six roues, Recall@5 = 0,5) : `SAISON-1976` est trouvé, pas `PILOTE-scheckter`.
+  D'autres articles contiennent aussi la réponse : les `gold_docs` de cette question sont trop
+  étroits, ce n'est pas forcément une erreur de la recherche.
+- **q24** (« le Grand Prix qui a suivi le Crashgate », 0,5) : le Grand Prix de Singapour 2008 est
+  trouvé, pas celui du Japon 2008. La question ne nomme pas la course suivante : il faut deux
+  étapes, ce qui relève de l'agent, pas de la recherche.
+- **q29** (« le Grand Prix de France le plus récent », 0) : la recherche ramène l'édition 2021, pas
+  2022. « Le plus récent » ne se résout pas par similarité de texte : il faudrait un filtre ou un
+  tri sur la date dans les métadonnées. C'est une limite connue du système (bonus « dates gérées
+  par filtres » non traité pour « le plus récent »).
