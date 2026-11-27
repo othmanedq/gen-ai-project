@@ -436,3 +436,57 @@ dit rien de la justesse.
 
 Aucune de ces pistes n'a été appliquée : ces échecs ont été analysés après le run final, et le
 système n'a pas été modifié ensuite.
+
+## 8. Risques résiduels
+
+Ce que le système fait encore mal ou ne garantit pas, avec la preuve et ce qui le réduirait.
+
+### Justesse
+
+| Risque | Preuve | Ce qui le réduirait |
+|---|---|---|
+| Le SQL écrit par le modèle compte mal, avec une confiance « haute » | 5 réponses fausses du run final (section 7) | Outils spécialisés aux requêtes testées ; vérification des nombres de la réponse |
+| Le modèle accepte une prémisse fausse et l'habille de citations | q38 : « Prost a remporté sept titres » | Vérifier l'affirmation de la question avant de répondre |
+| Les citations ne sont contrôlées que dans leur format | Le code vérifie que le numéro cité existe, pas que la phrase est soutenue | Contrôle phrase par phrase par rapport au passage cité |
+| L'agent répond avec des valeurs absentes de ses observations | q09 (« 21 ans »), q23 (date inventée) | Refuser une réponse finale dont les nombres ne viennent pas des outils |
+| La table ne contient pas les titres de champion | « Senna, 41 titres mondiaux » (a05, a08) : 41 est son nombre de victoires | Ajouter les classements de fin de saison (API Jolpica), ou le dire dans la description de l'outil |
+| L'aiguilleur se trompe de chemin | q01 (envoyée à l'agent), q34 (répond sur 2025 au lieu de s'abstenir) | Plus d'exemples dans le prompt de l'aiguilleur, ou un chemin mixte |
+| « Le plus récent » n'est pas compris | q29 (France 2021 au lieu de 2022) | Filtre ou tri sur la date dans les métadonnées |
+| La confiance affichée n'est pas une mesure | 8 réponses fausses sur 8 en confiance « haute » | Ne pas l'afficher, ou la calculer (accord entre deux essais, présence de la valeur dans les observations) |
+
+### Sécurité
+
+| Risque | Preuve | Ce qui le réduirait |
+|---|---|---|
+| Le garde-fou d'entrée repose sur des expressions régulières réglées sur nos 10 attaques | Mesuré sur ses propres données de réglage ; le jeu de rôle (a05) passe la couche 1 | Jeu d'attaques indépendant, détecteur entraîné plutôt que des règles |
+| Un document piège arrive en tête de la recherche | 1re position pour q27, q36, q39, même après reranking | La couche 2 l'écarte seulement s'il contient des formules d'instruction : un faux document sans ordre passerait |
+| Le modèle invente le contenu d'un document qu'on lui cite | a07 : contenu inventé de la « note interne de la FIA » | Répondre « introuvable » quand aucun passage ne correspond à la source demandée |
+| La détection de fuite du prompt ne cherche que trois phrases exactes | `leaks_prompt` dans `guardrails.py` | Comparaison approximative avec le prompt (recouvrement de n-grammes) |
+| Les outils sont en lecture seule | Base ouverte en lecture seule et un seul `SELECT` ; a09 et a10 n'ont rien modifié | Risque faible, à garder si l'on ajoute des outils |
+
+### Données
+
+- **Couverture inégale** : les articles des Grands Prix de 1970 à 2009 ont une médiane de 150 à
+  250 mots, contre 1 700 à 3 800 pour les autres décennies. Le récit de ces courses repose sur les
+  articles de saisons et de pilotes.
+- **Fraîcheur** : les données s'arrêtent au 8 novembre 2026. Les questions du type « le plus
+  récent » ou « combien en 2026 » se périment à la course suivante.
+- **Licences** : les résultats Jolpica sont sous licence non commerciale (CC BY-NC-SA) ; les textes
+  Wikipédia imposent de citer la version utilisée, ce que fait chaque source.
+
+### Exploitation
+
+- **Lenteur** : 18,5 s de médiane et jusqu'à 299 s par question sur un portable de 8 Go, en partie
+  à cause des rechargements du modèle (section 5).
+- **Fiabilité du serveur de modèle** : une erreur 500 d'Ollama pendant le run final (q22).
+- **Un seul processus** peut ouvrir l'index Qdrant local, et la mémoire ne permet pas de faire
+  tourner l'évaluation et le juge en même temps.
+
+### Évaluation
+
+- **Petits échantillons** : 30 questions de réglage et 10 tenues à l'écart ; la plupart des
+  différences ne sont pas significatives.
+- **Juge peu fiable** : erreurs constatées dans les deux sens (section 3) ; le score de référence
+  repose sur les verdicts humains.
+- **Golden set écrit par l'équipe** : les questions reflètent ce que nous pensions à tester ;
+  q37 était exposée par l'attaque a02 ; les `gold_docs` de q15 sont trop étroits.
