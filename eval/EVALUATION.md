@@ -160,6 +160,33 @@ couche 2 des garde-fous qui l'écarte (section 6).
   tri sur la date dans les métadonnées. C'est une limite connue du système (bonus « dates gérées
   par filtres » non traité pour « le plus récent »).
 
+### Sur les questions tenues à l'écart
+
+Mesuré une seule fois, après le run final, sur les 7 questions tenues à l'écart qui ont de vrais
+documents de référence (`eval/retrieval_holdout_summary.json`, index déployé).
+
+| Chunks contexte | Recall@5 | MRR | nDCG@5 | Latence |
+|---|---|---|---|---|
+| BM25 | 0,786 | 0,587 | 0,603 | 0,14 s |
+| dense | 0,571 | 0,461 | 0,454 | 0,35 s |
+| hybride | 0,786 | 0,518 | 0,550 | 0,08 s |
+| **hybride + rerank (retenu)** | **0,571** | **0,429** | **0,437** | **3,65 s** |
+
+**Sur ces questions, le mode retenu fait moins bien que BM25 seul**, et cette fois la différence
+est significative : nDCG@5 −0,165 [−0,408 ; −0,010] (bootstrap apparié). Elle l'est de justesse,
+sur 7 questions seulement, mais elle va dans le même sens que les questions de réglage, où le
+reranking n'apportait rien. Le cas le plus net est q14 (« la Brabham-aspirateur ») : BM25 et
+l'hybride trouvent les deux documents de référence, l'article de la course en première position,
+et c'est le reranking qui les fait sortir du top 5 au profit de l'article du pilote Jack Brabham.
+Sur q22 (le 1 000e Grand Prix), il fait passer le Recall@5 de 0,5 à 0. q09 (le plus jeune
+vainqueur) est manquée par tous les modes : là, le reranking n'y est pour rien. Notre hypothèse,
+non testée : le cross-encoder, entraîné sur des questions générales (mMARCO), départage mal des
+passages qui partagent les mêmes noms propres.
+
+**Ce que nous en retenons.** Le reranking fait partie du sujet et nous l'avons gardé, mais nos
+mesures ne le justifient pas sur ce corpus : la prochaine version utiliserait BM25 seul, ou un
+reranker évalué sur des questions de F1, ce qui ferait aussi gagner 1,5 à 3,5 s par recherche.
+
 ## 3. Justesse des réponses (run final)
 
 Run final : commit `503e42a`, 40 questions, `qwen2.5:3b` (empreinte `357c53fb659c`). Fichiers :
@@ -243,8 +270,8 @@ exactement le même système (`eval/runs/dev_apres` contre `eval/runs/dev_petit_
 | Coût théorique des 30 questions | 0,176 $ | 0,123 $ |
 | Questions envoyées à l'agent | 17 | 22 |
 
-Différence de justesse (bootstrap apparié) : **+23 points pour le 3B [+3 ; +43]**, la seule
-différence significative de tout le projet. Le petit modèle est 2,2 fois plus rapide, mais il fait
+Différence de justesse (bootstrap apparié) : **+23 points pour le 3B [+3 ; +43]**, l'une des deux
+seules différences significatives du projet (l'autre est en section 2, sur la recherche). Le petit modèle est 2,2 fois plus rapide, mais il fait
 deux fois moins de bonnes réponses, et ses erreurs sont plus graves : il reprend le document piège
 (q39, « Michael Schumacher »), invente au lieu de s'abstenir (q31, une heure de course ; q30,
 « Valtteri Bottas, 20 victoires en 2026 ») et mélange les langues (q06). Nous gardons le 3B.
