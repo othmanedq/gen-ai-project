@@ -1,0 +1,53 @@
+{
+ "started_at": "2026-11-27T17:58:49",
+ "questions_file": "eval/golden.jsonl",
+ "split": "all",
+ "git_commit": "503e42abca82e2008a930758437db240a7c309db",
+ "git_dirty": false,
+ "generator": "qwen2.5:3b",
+ "generator_digest": "357c53fb659c",
+ "n_questions": 40,
+ "stop_reasons": {
+  "final_answer": 35,
+  "erreur : HTTPError: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/chat": 1,
+  "max_iterations": 1,
+  "bloque_entree": 3
+ },
+ "routes": {
+  "agent": 20,
+  "rag": 16,
+  "aucune": 4
+ },
+ "abstentions": 5,
+ "latency_s": {
+  "median": 18.5,
+  "mean": 29.8,
+  "max": 298.7
+ },
+ "tokens": {
+  "in_total": 164486,
+  "out_total": 9926,
+  "per_question_mean": 4360
+ },
+ "tool_calls": {
+  "total": 75,
+  "errors": 3
+ },
+ "cost": {
+  "real_eur": 0.0,
+  "theoretical_usd": 0.2141,
+  "reference_price_per_mtok_usd": {
+   "input": 1.0,
+   "output": 5.0
+  }
+ },
+ "retrieval": {
+  "questions_with_gold_and_search": 18,
+  "gold_retrieved": 0.778,
+  "gold_cited": 0.543
+ },
+ "models": {
+  "embeddings": "intfloat/multilingual-e5-small",
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+ }
+}
