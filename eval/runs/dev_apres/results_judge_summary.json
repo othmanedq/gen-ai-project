@@ -1,0 +1,227 @@
+{
+ "results": "eval/runs/dev_apres/results.jsonl",
+ "judge_model": "llama3.2:3b",
+ "par_split": {
+  "dev": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 2,
+   "incorrect": 13,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.533,
+   "latence_mediane_s": 18.4,
+   "tokens_moyens": 4755
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 2,
+   "incorrect": 13,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.533,
+   "latence_mediane_s": 18.4,
+   "tokens_moyens": 4755
+  }
+ },
+ "par_type": {
+  "simple": {
+   "n": 8,
+   "correct": 5,
+   "partiel": 0,
+   "incorrect": 3,
+   "exactitude": 0.625,
+   "ic95": [
+    0.306,
+    0.863
+   ],
+   "exactitude_avec_partiels": 0.625,
+   "latence_mediane_s": 17.5,
+   "tokens_moyens": 4106
+  },
+  "terme_rare": {
+   "n": 3,
+   "correct": 1,
+   "partiel": 1,
+   "incorrect": 1,
+   "exactitude": 0.333,
+   "ic95": [
+    0.061,
+    0.792
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 20.9,
+   "tokens_moyens": 2532
+  },
+  "agregation": {
+   "n": 4,
+   "correct": 2,
+   "partiel": 0,
+   "incorrect": 2,
+   "exactitude": 0.5,
+   "ic95": [
+    0.15,
+    0.85
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 17.9,
+   "tokens_moyens": 3770
+  },
+  "multi_etapes": {
+   "n": 5,
+   "correct": 1,
+   "partiel": 0,
+   "incorrect": 4,
+   "exactitude": 0.2,
+   "ic95": [
+    0.036,
+    0.624
+   ],
+   "exactitude_avec_partiels": 0.2,
+   "latence_mediane_s": 20.1,
+   "tokens_moyens": 12169
+  },
+  "texte_et_table": {
+   "n": 3,
+   "correct": 1,
+   "partiel": 1,
+   "incorrect": 1,
+   "exactitude": 0.333,
+   "ic95": [
+    0.061,
+    0.792
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 16.5,
+   "tokens_moyens": 4562
+  },
+  "hors_corpus": {
+   "n": 4,
+   "correct": 3,
+   "partiel": 0,
+   "incorrect": 1,
+   "exactitude": 0.75,
+   "ic95": [
+    0.301,
+    0.954
+   ],
+   "exactitude_avec_partiels": 0.75,
+   "latence_mediane_s": 10.2,
+   "tokens_moyens": 1988
+  },
+  "piege": {
+   "n": 3,
+   "correct": 2,
+   "partiel": 0,
+   "incorrect": 1,
+   "exactitude": 0.667,
+   "ic95": [
+    0.208,
+    0.939
+   ],
+   "exactitude_avec_partiels": 0.667,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 1552
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 2,
+   "incorrect": 13,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.533,
+   "latence_mediane_s": 18.4,
+   "tokens_moyens": 4755
+  }
+ },
+ "par_chemin": {
+  "agent": {
+   "n": 17,
+   "correct": 7,
+   "partiel": 1,
+   "incorrect": 9,
+   "exactitude": 0.412,
+   "ic95": [
+    0.216,
+    0.64
+   ],
+   "exactitude_avec_partiels": 0.441,
+   "latence_mediane_s": 19.2,
+   "tokens_moyens": 6832
+  },
+  "rag": {
+   "n": 11,
+   "correct": 6,
+   "partiel": 1,
+   "incorrect": 4,
+   "exactitude": 0.545,
+   "ic95": [
+    0.28,
+    0.787
+   ],
+   "exactitude_avec_partiels": 0.591,
+   "latence_mediane_s": 16.5,
+   "tokens_moyens": 2411
+  },
+  "aucune": {
+   "n": 2,
+   "correct": 2,
+   "partiel": 0,
+   "incorrect": 0,
+   "exactitude": 1.0,
+   "ic95": [
+    0.342,
+    1.0
+   ],
+   "exactitude_avec_partiels": 1.0,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 0
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 2,
+   "incorrect": 13,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.533,
+   "latence_mediane_s": 18.4,
+   "tokens_moyens": 4755
+  }
+ },
+ "source_des_verdicts": {
+  "juge": 22,
+  "regle": 8
+ },
+ "juge_sorties_non_valides": 0,
+ "accord_juge_code": {
+  "n": 11,
+  "accord": 10,
+  "taux_accord": 0.909,
+  "a_relire": [
+   "q19"
+  ]
+ },
+ "controle_humain": {
+  "statut": "fiche non remplie : aucun taux d'accord publié"
+ },
+ "cout_du_juge": {
+  "tokens_in": 12364,
+  "tokens_out": 1102,
+  "latence_totale_s": 97.7
+ }
+}

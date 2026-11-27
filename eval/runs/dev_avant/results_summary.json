@@ -1,0 +1,51 @@
+{
+ "started_at": "2026-11-27T17:03:49",
+ "questions_file": "eval/golden.jsonl",
+ "split": "dev",
+ "git_commit": "22f91344000e5189eeed80d34581b508b85987a5",
+ "git_dirty": false,
+ "generator_digest": "357c53fb659c",
+ "n_questions": 30,
+ "stop_reasons": {
+  "final_answer": 28,
+  "bloque_entree": 2
+ },
+ "routes": {
+  "agent": 17,
+  "rag": 11,
+  "aucune": 2
+ },
+ "abstentions": 5,
+ "latency_s": {
+  "median": 19.2,
+  "mean": 29.5,
+  "max": 138.72
+ },
+ "tokens": {
+  "in_total": 115441,
+  "out_total": 6861,
+  "per_question_mean": 4077
+ },
+ "tool_calls": {
+  "total": 61,
+  "errors": 4
+ },
+ "cost": {
+  "real_eur": 0.0,
+  "theoretical_usd": 0.1497,
+  "reference_price_per_mtok_usd": {
+   "input": 1.0,
+   "output": 5.0
+  }
+ },
+ "retrieval": {
+  "questions_with_gold_and_search": 12,
+  "gold_retrieved": 0.833,
+  "gold_cited": 0.577
+ },
+ "models": {
+  "generator": "qwen2.5:3b",
+  "embeddings": "intfloat/multilingual-e5-small",
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+ }
+}
