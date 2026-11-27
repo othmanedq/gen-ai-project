@@ -1,0 +1,112 @@
+{
+ "n_questions": 18,
+ "split": "dev",
+ "means": [
+  {
+   "variant": "contexte",
+   "mode": "bm25",
+   "recall@5": 0.889,
+   "mrr": 0.67,
+   "ndcg@5": 0.704,
+   "latency_s": 0.039
+  },
+  {
+   "variant": "contexte",
+   "mode": "dense",
+   "recall@5": 0.639,
+   "mrr": 0.604,
+   "ndcg@5": 0.597,
+   "latency_s": 0.051
+  },
+  {
+   "variant": "contexte",
+   "mode": "hybrid",
+   "recall@5": 0.833,
+   "mrr": 0.669,
+   "ndcg@5": 0.685,
+   "latency_s": 0.047
+  },
+  {
+   "variant": "contexte",
+   "mode": "hybrid_rerank",
+   "recall@5": 0.889,
+   "mrr": 0.708,
+   "ndcg@5": 0.725,
+   "latency_s": 1.661
+  },
+  {
+   "variant": "simple",
+   "mode": "bm25",
+   "recall@5": 0.833,
+   "mrr": 0.587,
+   "ndcg@5": 0.623,
+   "latency_s": 0.04
+  },
+  {
+   "variant": "simple",
+   "mode": "dense",
+   "recall@5": 0.583,
+   "mrr": 0.547,
+   "ndcg@5": 0.532,
+   "latency_s": 0.056
+  },
+  {
+   "variant": "simple",
+   "mode": "hybrid",
+   "recall@5": 0.806,
+   "mrr": 0.731,
+   "ndcg@5": 0.723,
+   "latency_s": 0.046
+  },
+  {
+   "variant": "simple",
+   "mode": "hybrid_rerank",
+   "recall@5": 0.861,
+   "mrr": 0.629,
+   "ndcg@5": 0.664,
+   "latency_s": 1.598
+  }
+ ],
+ "bootstrap": [
+  {
+   "a": "contexte/hybrid_rerank",
+   "b": "contexte/bm25",
+   "diff": 0.021292518285290368,
+   "ci_low": -0.1125277606159864,
+   "ci_high": 0.15389545202054267,
+   "verdict": "on ne conclut pas (0 dans l'intervalle)"
+  },
+  {
+   "a": "contexte/hybrid_rerank",
+   "b": "contexte/dense",
+   "diff": 0.12809351433232039,
+   "ci_low": -0.08718463566258927,
+   "ci_high": 0.3579358676509003,
+   "verdict": "on ne conclut pas (0 dans l'intervalle)"
+  },
+  {
+   "a": "contexte/hybrid_rerank",
+   "b": "contexte/hybrid",
+   "diff": 0.03951791804114535,
+   "ci_low": -0.11740837886045533,
+   "ci_high": 0.21064637180656368,
+   "verdict": "on ne conclut pas (0 dans l'intervalle)"
+  },
+  {
+   "a": "contexte/hybrid",
+   "b": "contexte/bm25",
+   "diff": -0.018225399755854983,
+   "ci_low": -0.13161501369047457,
+   "ci_high": 0.0849537190831658,
+   "verdict": "on ne conclut pas (0 dans l'intervalle)"
+  },
+  {
+   "a": "contexte/hybrid_rerank",
+   "b": "simple/hybrid_rerank",
+   "diff": 0.06115961926730776,
+   "ci_low": -0.05127552376620204,
+   "ci_high": 0.20137254007859534,
+   "verdict": "on ne conclut pas (0 dans l'intervalle)"
+  }
+ ]
+}
