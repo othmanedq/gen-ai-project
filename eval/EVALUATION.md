@@ -403,8 +403,8 @@ Réponse : « 20 pilotes ». Bonne réponse : 8.
 
 ### Le même défaut revient partout : le SQL écrit par le modèle
 
-Dans le run final, toutes les réponses fausses de l'agent viennent d'une requête syntaxiquement
-correcte mais qui ne compte pas ce qu'il faut :
+Dans le run final, l'agent a rendu 8 réponses finales fausses. Cinq viennent d'une requête
+syntaxiquement correcte mais qui ne compte pas ce qu'il faut :
 
 | Question | Requête du modèle | Ce qu'elle compte | Réponse donnée | Bonne réponse |
 |---|---|---|---|---|
@@ -414,8 +414,11 @@ correcte mais qui ne compte pas ce qu'il faut :
 | q01 | `COUNT(*) … Monaco 1996` | les partants | 22 | 3 à l'arrivée |
 | q09 | `MIN(grille) AS age` | la meilleure place sur la grille | Prost, 21 ans | Verstappen, 18 ans |
 
-Les 8 réponses fausses de l'agent dans le run final avaient toutes une confiance « haute » :
-la confiance annoncée par le modèle ne dit rien de la justesse.
+Les trois autres : q25 répond à une autre question (le plus de victoires au lieu du vainqueur
+parti le plus loin sur la grille), q23 calcule l'écart avec une date inventée (le 23 septembre
+2023 au lieu de la date de naissance), et q10 présente une course de « 0 tour » comme un Grand
+Prix « virtuel ». Les 8 avaient une confiance « haute » : la confiance annoncée par le modèle ne
+dit rien de la justesse.
 
 **Piste principale** : remplacer le SQL libre par quelques outils spécialisés dont la requête est
 écrite et testée par nous (`victoires(pilote, circuit)`, `nb_vainqueurs(saison)`,
