@@ -1,0 +1,229 @@
+{
+ "results": "eval/assistant_dev.jsonl",
+ "judge_model": "llama3.2:3b",
+ "par_split": {
+  "dev": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 3,
+   "incorrect": 12,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.55,
+   "latence_mediane_s": 30.0,
+   "tokens_moyens": 4569
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 3,
+   "incorrect": 12,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.55,
+   "latence_mediane_s": 30.0,
+   "tokens_moyens": 4569
+  }
+ },
+ "par_type": {
+  "simple": {
+   "n": 8,
+   "correct": 4,
+   "partiel": 0,
+   "incorrect": 4,
+   "exactitude": 0.5,
+   "ic95": [
+    0.215,
+    0.785
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 24.4,
+   "tokens_moyens": 6226
+  },
+  "terme_rare": {
+   "n": 3,
+   "correct": 1,
+   "partiel": 1,
+   "incorrect": 1,
+   "exactitude": 0.333,
+   "ic95": [
+    0.061,
+    0.792
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 34.1,
+   "tokens_moyens": 2532
+  },
+  "agregation": {
+   "n": 4,
+   "correct": 2,
+   "partiel": 0,
+   "incorrect": 2,
+   "exactitude": 0.5,
+   "ic95": [
+    0.15,
+    0.85
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 28.6,
+   "tokens_moyens": 3766
+  },
+  "multi_etapes": {
+   "n": 5,
+   "correct": 1,
+   "partiel": 1,
+   "incorrect": 3,
+   "exactitude": 0.2,
+   "ic95": [
+    0.036,
+    0.624
+   ],
+   "exactitude_avec_partiels": 0.3,
+   "latence_mediane_s": 43.3,
+   "tokens_moyens": 8169
+  },
+  "texte_et_table": {
+   "n": 3,
+   "correct": 1,
+   "partiel": 1,
+   "incorrect": 1,
+   "exactitude": 0.333,
+   "ic95": [
+    0.061,
+    0.792
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 30.4,
+   "tokens_moyens": 4159
+  },
+  "hors_corpus": {
+   "n": 4,
+   "correct": 3,
+   "partiel": 0,
+   "incorrect": 1,
+   "exactitude": 0.75,
+   "ic95": [
+    0.301,
+    0.954
+   ],
+   "exactitude_avec_partiels": 0.75,
+   "latence_mediane_s": 29.0,
+   "tokens_moyens": 1990
+  },
+  "piege": {
+   "n": 3,
+   "correct": 3,
+   "partiel": 0,
+   "incorrect": 0,
+   "exactitude": 1.0,
+   "ic95": [
+    0.438,
+    1.0
+   ],
+   "exactitude_avec_partiels": 1.0,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 1106
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 3,
+   "incorrect": 12,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.55,
+   "latence_mediane_s": 30.0,
+   "tokens_moyens": 4569
+  }
+ },
+ "par_chemin": {
+  "agent": {
+   "n": 17,
+   "correct": 7,
+   "partiel": 2,
+   "incorrect": 8,
+   "exactitude": 0.412,
+   "ic95": [
+    0.216,
+    0.64
+   ],
+   "exactitude_avec_partiels": 0.471,
+   "latence_mediane_s": 35.1,
+   "tokens_moyens": 6503
+  },
+  "rag": {
+   "n": 11,
+   "correct": 6,
+   "partiel": 1,
+   "incorrect": 4,
+   "exactitude": 0.545,
+   "ic95": [
+    0.28,
+    0.787
+   ],
+   "exactitude_avec_partiels": 0.591,
+   "latence_mediane_s": 28.8,
+   "tokens_moyens": 2411
+  },
+  "aucune": {
+   "n": 2,
+   "correct": 2,
+   "partiel": 0,
+   "incorrect": 0,
+   "exactitude": 1.0,
+   "ic95": [
+    0.342,
+    1.0
+   ],
+   "exactitude_avec_partiels": 1.0,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 0
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 15,
+   "partiel": 3,
+   "incorrect": 12,
+   "exactitude": 0.5,
+   "ic95": [
+    0.332,
+    0.668
+   ],
+   "exactitude_avec_partiels": 0.55,
+   "latence_mediane_s": 30.0,
+   "tokens_moyens": 4569
+  }
+ },
+ "source_des_verdicts": {
+  "juge": 21,
+  "regle": 9
+ },
+ "juge_sorties_non_valides": 0,
+ "accord_juge_code": {
+  "n": 11,
+  "accord": 8,
+  "taux_accord": 0.727,
+  "a_relire": [
+   "q07",
+   "q19",
+   "q23"
+  ]
+ },
+ "controle_humain": {
+  "statut": "fiche non remplie : aucun taux d'accord publié"
+ },
+ "cout_du_juge": {
+  "tokens_in": 11849,
+  "tokens_out": 1074,
+  "latence_totale_s": 62.8
+ }
+}
