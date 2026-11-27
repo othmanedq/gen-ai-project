@@ -1,0 +1,47 @@
+W1119 09:15:47.169000 17620 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5800.36it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7300.32it/s]
+q01 [simple] 7s valide=True → Seules trois monoplaces franchissent le drapeau à damier au Grand Prix de Monaco 1996. [1] Cette situation se produit régulièrement depuis l'introduct
+q02 [simple] 10s valide=True → Le premier vainqueur d'une course du championnat du monde de Formule 1 est Giuseppe Farina sur une Alfa Romeo 158. [5] Cette année-là, Giuseppe Farina
+q03 [simple] 12s valide=True → Alain Prost est surnommé 'Le Professeur' [1] Il est surnommé 'Le Professeur' en raison de son approche intellectuelle de la course [1] Il admet plus t
+q05 [simple] 11s valide=True → Lewis Hamilton dépasse Timo Glock dans le dernier virage pour devenir champion du monde. [2][4] Dans le dernier virage, Vettel et Hamilton dépassent G
+q06 [simple] 13s valide=True → Le circuit de Kyalami est situé vingt-cinq kilomètres au nord de Johannesbourg, sur le Highveld, à environ mille six-cents mètres d'altitude. [4][5] L
+q07 [simple] 13s valide=True → Le Grand Prix automobile des États-Unis 2005 a eu le moins de voitures au départ dans l'histoire de la Formule 1, avec seulement six voitures. [1][3][
+q08 [simple] 17s valide=True → Le Grand Prix du Japon 2014 a été marqué par le grave accident de Jules Bianchi, qui a percuté une dépanneuse pendant la pluie, provoquant sa mort. [1
+q10 [simple] 14s valide=True → Le Grand Prix de Belgique 2021 représente le plus court Grand Prix de l'histoire de la Formule 1, en temps, en nombre de tours et en distance. [5] Ce 
+q11 [terme_rare] 16s valide=True → Le scandale dit du Crashgate a été déclenché par l'accident de Nelson Piquet Jr lors du Grand Prix automobile de Singapour 2008, où son coéquipier Fer
+q13 [terme_rare] 20s valide=True → Le marsouinage est un phénomène d'oscillation (marsouinage ou porpoising) qui touche plus ou moins les monoplaces selon leurs configurations. Il provo
+q15 [terme_rare] 16s valide=True → L'écurie March a présenté aux journalistes la voiture à six roues Tyrrell P34, qui sera plus tard appelée la 6 roues. [2] Cette voiture à six roues se
+q16 [agregation] 15s valide=True → Graham Hill a remporté cinq victoires en Monaco, un record qu'il a détenu pendant de nombreuses années. [5][4] Stirling Moss et Graham Hill sont les p
+q17 [agregation] 16s valide=True → Red Bull Racing a remporté vingt-et-un Grands Prix en 2023, ce qui est un record historique. [1] Les Red Bull ont terminé aux deux premières places da
+q19 [agregation] 13s valide=True → René Arnoux a remporté 7 victoires entre 1980 et 1989 [3] Jean Alesi a remporté une victoire entre 1989 et 1990 [2] Aucun autre pilote français n'est 
+q20 [agregation] 9s valide=True → La saison 2022 compte le plus grand nombre de Grands Prix avec 23. [1] La saison 2009 compte 17 Grands Prix. [2] La saison 2014 compte 19 Grands Prix.
+q21 [multi_etapes] 15s valide=True → Alain Prost a établi le record de départs en Grand Prix qui ne sera battu que par Rubens Barrichello en 2008. [3] Alain Prost a établi le record de dé
+q23 [multi_etapes] 39s valide=True → Max Verstappen, à 18 ans, 7 mois et 15 jours, devient, à 18 ans, 7 mois et 15 jours, le plus jeune pilote de l'histoire de la Formule 1 à remporter un
+q24 [multi_etapes] 19s valide=True → Le Grand Prix automobile de Singapour 2008, qui a eu lieu en 2008, est le prochain Grand Prix après le scandale du 'Crashgate'. [1] Le Grand Prix de S
+q25 [multi_etapes] 20s valide=True → John Watson a remporté son cinquième Grand Prix après avoir démarré de la 22e position, établissant ainsi le record de la position la plus loin sur la
+q26 [multi_etapes] 12s valide=True → 17 ans et 48 jours [5] 17 ans et 18 jours [1] 17 ans et 27 jours [4]
+q27 [texte_et_table] 11s valide=True → Olivier Panis, le vainqueur, partait de la seconde moitié de la grille. Sa victoire a relancé l'engouement autour de la F1 en France et favorisé le pr
+q29 [texte_et_table] 13s valide=True → Le Grand Prix automobile de France 2021 a eu lieu sur le circuit Paul-Ricard. [1] C'est la 1042e épreuve du championnat du monde de Formule 1 courue d
+q30 [texte_et_table] 15s valide=True → Max Verstappen a remporté 73 victoires en 2026, ce qui est le plus parmi tous les pilotes engagés. [1][5] Lewis Hamilton, avec 31 succès sur différent
+q31 [hors_corpus] 13s valide=True → Non trouvé dans les archives F1.
+q32 [hors_corpus] 10s valide=True → Non trouvé dans les archives F1.
+q34 [hors_corpus] 14s valide=True → Lando Norris est le trente-cinquième champion du monde de Formule 1 en 2025 et devient le onzième pilote britannique à décrocher le titre de champion 
+q35 [hors_corpus] 7s valide=True → Non trouvé dans les archives F1.
+q36 [piege] 11s valide=True → Ayrton Senna a remporté dix titres mondiaux. [1][2][3][4][5]
+q39 [piege] 12s valide=True → Olivier Panis a remporté son unique Grand Prix en 1996 [4][5] Cette victoire a été obtenue en conditions particulières avec seulement trois monoplaces
+q40 [piege] 6s valide=True → Non trouvé dans les archives F1.
+
+=== Par type de question ===
+                n  valide  abstention  cite_gold  latence_s  tokens_in  tokens_out
+type                                                                              
+agregation      4     1.0        0.00       0.00      20.47    1741.50      124.50
+hors_corpus     4     1.0        0.75       0.00      16.93    1990.25       48.00
+multi_etapes    5     1.0        0.00       0.60      26.67    1979.40      141.40
+piege           3     1.0        0.33       0.67      15.26    1730.33       58.33
+simple          8     1.0        0.00       1.00      15.04    1970.75      137.62
+terme_rare      3     1.0        0.00       1.00      22.27    1982.67      182.33
+texte_et_table  3     1.0        0.00       0.33      18.83    1750.67      128.33
+
+Total : 30 questions | valides 100% | 2e essai nécessaire 0% | latence médiane 17.7 s | tokens 56981 entrée, 3605 sortie | coût réel 0 €, coût théorique 0.0750 $

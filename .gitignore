@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/build_corpus.log
+
+data/index/
+data/raw/
+data/processed/*.parquet

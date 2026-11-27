@@ -1,0 +1,28 @@
+[project]
+name = "f1-rag"
+version = "0.1.0"
+description = "Assistant RAG + agent sur la Formule 1 (1950-2026) : Wikipédia en français et résultats Jolpica, 100 % local"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "pydantic>=2.7",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=3.0",
+    "qdrant-client>=1.12",
+    "requests>=2.32",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.38"]
+notebooks = ["jupyterlab", "ipykernel", "matplotlib"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/f1rag"]
