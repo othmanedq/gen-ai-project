@@ -2,6 +2,8 @@
 
 Fichier de relecture généré depuis `eval/golden.jsonl` (ne pas modifier ici : corriger dans `eval/build_golden.py` puis relancer `python eval/build_golden.py`).
 
+Convention `gold_docs` (27 novembre) : une liste vide veut dire « le corpus ne contient pas la réponse » (5 questions hors corpus). Les 10 questions dont la réponse est dans la table de résultats ont `gold_docs = ["table"]`, l'identifiant que l'assistant cite quand il répond avec l'outil SQL. Les métriques de recherche ne portent que sur les vrais documents.
+
 Chaque réponse a été vérifiée automatiquement dans le corpus ou dans la table de résultats. Les réponses chiffrées sont valables au 8 novembre 2026. « À l'écart » = question réservée à l'évaluation finale, sur laquelle on ne règle rien.
 
 

@@ -74,6 +74,9 @@ def main() -> None:
     parser.add_argument("--split", default="dev", choices=["dev", "holdout", "all"])
     args = parser.parse_args()
     questions = [json.loads(line) for line in Path(args.questions).read_text(encoding="utf-8").splitlines()]
+    # "table" n'est pas un document de l'index : seules les questions avec de vrais documents de référence comptent.
+    for q in questions:
+        q["gold_docs"] = [doc for doc in q["gold_docs"] if doc != "table"]
     questions = [q for q in questions if q["gold_docs"] and args.split in ("all", q["split"])]
     print(f"{len(questions)} questions avec documents de référence (split : {args.split})")
 

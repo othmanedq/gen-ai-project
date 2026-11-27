@@ -33,9 +33,17 @@ WINS = ("FROM results r JOIN races ra USING(doc_id) JOIN drivers d USING(driver_
         "JOIN constructors c USING(constructor_id) WHERE r.position = 1")
 REFUS = "Non trouvé dans les archives F1."
 
+# Convention gold_docs : selon la consigne, une liste vide veut dire « le corpus ne contient pas la réponse ».
+# Les questions dont la réponse est dans la table de résultats (source = "table") ont donc gold_docs = ["table"],
+# l'identifiant que l'assistant cite lui-même (cited_sources) quand il répond avec l'outil SQL.
+# Les métriques de recherche (Recall@5, MRR, nDCG@5) ne portent que sur les vrais documents, pas sur "table".
+TABLE = "table"
+
 
 def q(qid, qtype, question, answer, gold_docs, source, text=None, sql=None, expected=None, split="dev"):
     """Fabrique une question ; `text` = {doc_id: [extraits attendus]}, `sql` + `expected` = preuve chiffrée."""
+    if source == "table" and not gold_docs:
+        gold_docs = [TABLE]
     check = {}
     if text:
         check["text"] = text
@@ -218,7 +226,7 @@ def verify(questions: list[dict]) -> list[str]:
     problems: list[str] = []
     for item in questions:
         for doc in item["gold_docs"]:
-            if doc not in docs.index:
+            if doc != TABLE and doc not in docs.index:
                 problems.append(f"{item['id']} : document {doc} absent du corpus")
         for doc, snippets in item["check"].get("text", {}).items():
             for snippet in snippets:
