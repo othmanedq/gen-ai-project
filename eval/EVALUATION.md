@@ -226,3 +226,56 @@ Le score ne bouge pas : les exemples ne gonflaient pas le résultat. q21 (Prost)
 sa requête dans le prompt, et q16 (Monaco) restait fausse alors que sa requête exacte y figurait.
 Les réponses changent sur 8 questions, dans les deux sens : q39 s'améliore (elle n'attribue plus
 la victoire à la fausse note de la FIA), q23 se dégrade (2 687 jours au lieu de 6 802).
+
+## 5. Modèles, coût et latence
+
+### Petit modèle contre grand modèle
+
+Le sujet suggère de comparer un modèle local à un modèle d'API ; notre contrainte étant de ne rien
+payer, nous comparons deux tailles du même modèle local, sur les 30 questions de réglage, avec
+exactement le même système (`eval/runs/dev_apres` contre `eval/runs/dev_petit_modele`).
+
+| | `qwen2.5:3b` (retenu) | `qwen2.5:1.5b` |
+|---|---|---|
+| Correctes (juge) | 15 / 30 [33 % ; 67 %] | 8 / 30 [14 % ; 44 %] |
+| Latence médiane / moyenne / maximum | 18,4 / 29,3 / 287 s | 8,2 / 9,1 / 24 s |
+| Tokens par question | 4 755 | 3 426 |
+| Coût théorique des 30 questions | 0,176 $ | 0,123 $ |
+| Questions envoyées à l'agent | 17 | 22 |
+
+Différence de justesse (bootstrap apparié) : **+23 points pour le 3B [+3 ; +43]**, la seule
+différence significative de tout le projet. Le petit modèle est 2,2 fois plus rapide, mais il fait
+deux fois moins de bonnes réponses, et ses erreurs sont plus graves : il reprend le document piège
+(q39, « Michael Schumacher »), invente au lieu de s'abstenir (q31, une heure de course ; q30,
+« Valtteri Bottas, 20 victoires en 2026 ») et mélange les langues (q06). Nous gardons le 3B.
+
+### Coût et latence du run final, par chemin
+
+| Chemin | Questions | Latence médiane | Moyenne | Maximum | Tokens par question (entrée + sortie) | Appels d'outils | Coût théorique par question |
+|---|---|---|---|---|---|---|---|
+| RAG | 16 | 17,8 s | 19,0 s | 31,5 s | 2 457 (2 312 + 144) | 1 | 0,0030 $ |
+| Agent | 20 | 22,3 s | 43,6 s | 298,7 s | 6 755 (6 374 + 381) | 3,0 | 0,0083 $ |
+| Bloquée | 3 | 0 s | 0 s | 0 s | 0 | 0 | 0 $ |
+| **Total** | **40** | **18,5 s** | **29,8 s** | **298,7 s** | **4 360** | **1,9** | **0,0054 $** |
+
+- Le **coût réel est nul** : tout tourne sur le portable. Le coût théorique (0,21 $ pour les
+  40 questions) est calculé à partir des tokens : (tokens d'entrée × prix d'entrée + tokens de
+  sortie × prix de sortie) / 1 000 000. **Le tarif utilisé, 1 $ et 5 $ par million de tokens, est
+  une valeur d'exemple** : il sera remplacé par un tarif public daté, et le coût recalculé à partir
+  des tokens enregistrés.
+- L'agent consomme **2,7 fois plus de tokens** que le RAG, car il renvoie toute la conversation au
+  modèle à chaque étape, et sa latence a une longue traîne : q24 a tourné 299 s avant de s'arrêter
+  au bout de 8 étapes sans réponse.
+- 75 appels d'outils au total, dont 3 en erreur (4 %).
+- Le juge a coûté 16 391 tokens d'entrée et 1 461 de sortie pour 29 verdicts, en 143 s.
+- Une question bloquée à l'entrée ne coûte rien : le garde-fou répond avant tout appel au modèle.
+
+### Pourquoi l'agent est lent : le modèle est rechargé
+
+Le journal d'Ollama montre que le modèle est **rechargé à chaque changement de taille de
+contexte**. Le RAG et l'aiguilleur demandent 4 096 tokens (`NUM_CTX`), l'agent 8 192
+(`AGENT_NUM_CTX`) : pendant les runs, la taille alterne strictement entre les deux, et le journal
+du 27 novembre compte 215 chargements de modèle. Sur le chemin agent, chaque appel à l'outil
+`search` (qui passe par le RAG) provoque donc deux rechargements. Une seule taille de contexte
+pour tous les appels supprimerait ces rechargements ; nous ne l'avons pas appliquée, parce que le
+système était gelé avant le run final, et le gain n'est pas mesuré.
