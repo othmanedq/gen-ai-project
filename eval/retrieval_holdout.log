@@ -1,0 +1,36 @@
+7 questions avec documents de référence (split : holdout)
+
+=== Moyennes par variante et par mode ===
+                        recall@5    mrr  ndcg@5  latency_s
+variant  mode                                             
+simple   bm25              0.643  0.486   0.491      0.078
+         dense             0.500  0.549   0.446      0.237
+         hybrid            0.429  0.408   0.346      0.085
+         hybrid_rerank     0.571  0.436   0.431      2.313
+contexte bm25              0.786  0.587   0.603      0.140
+         dense             0.571  0.461   0.454      0.345
+         hybrid            0.786  0.518   0.550      0.081
+         hybrid_rerank     0.571  0.429   0.437      3.649
+
+=== Recall@5 par type de question (chunks « contexte ») ===
+mode          bm25  dense  hybrid  hybrid_rerank
+type                                            
+multi_etapes   0.5   0.50     0.5            0.0
+piege          1.0   0.50     1.0            1.0
+simple         0.5   0.50     0.5            0.5
+terme_rare     1.0   0.75     1.0            0.5
+
+=== Différences de nDCG@5 (bootstrap apparié, IC à 95 %) ===
+contexte/hybrid_rerank − contexte/bm25 : -0.165  [-0.408 ; -0.010]  → différence significative
+contexte/hybrid_rerank − contexte/dense : -0.016  [-0.194 ; +0.227]  → on ne conclut pas (0 dans l'intervalle)
+contexte/hybrid_rerank − contexte/hybrid : -0.113  [-0.398 ; +0.114]  → on ne conclut pas (0 dans l'intervalle)
+contexte/hybrid − contexte/bm25 : -0.053  [-0.158 ; +0.000]  → on ne conclut pas (0 dans l'intervalle)
+contexte/hybrid_rerank − simple/hybrid_rerank : +0.006  [-0.152 ; +0.158]  → on ne conclut pas (0 dans l'intervalle)
+
+=== Questions où il manque un document de référence (contexte / hybrid_rerank) ===
+ id         type  recall@5                                                                  retrieved
+q09       simple       0.0      [PILOTE-antonelli, SAISON-2008, GP-2008-14, SAISON-2003, SAISON-2016]
+q14   terme_rare       0.0 [PILOTE-jack_brabham, SAISON-1966, GP-1958-02, GP-1959-06, PILOTE-siffert]
+q22 multi_etapes       0.0            [SAISON-1999, SAISON-2020, GP-1963-04, SAISON-2021, GP-2020-09]
+
+Résultats écrits dans retrieval_holdout_details.jsonl et retrieval_holdout_summary.json
