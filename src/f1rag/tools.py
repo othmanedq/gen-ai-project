@@ -19,11 +19,11 @@ from .retrieval import Retriever
 
 SCHEMA_HELP = (
     "Vue SQL `resultats` : une ligne par pilote et par course, de 1950 à 2026. Colonnes : saison (entier), manche, "
-    "date ('AAAA-MM-JJ'), grand_prix (nom ANGLAIS, ex. 'Monaco Grand Prix', 'French Grand Prix', 'British Grand Prix'), "
-    "circuit (ex. 'Circuit de Monaco'), ville, pays (anglais : 'France', 'Italy', 'UK', 'USA', 'Germany', 'Monaco'), "
-    "pilote (ex. 'Alain Prost', 'Ayrton Senna', 'Max Verstappen'), nationalite (anglais : 'French', 'British', 'German', "
-    "'Brazilian'), date_naissance, ecurie (ex. 'Ferrari', 'McLaren', 'Ligier'), grille (place au départ), "
-    "position (1 = vainqueur, NULL = non classé), points, tours, statut, doc_id (ex. 'GP-1996-06').")
+    "date ('AAAA-MM-JJ'), grand_prix (nom ANGLAIS, ex. 'Italian Grand Prix', 'Belgian Grand Prix', 'German Grand Prix'), "
+    "circuit (ex. 'Autodromo Nazionale di Monza'), ville, pays (anglais : 'France', 'Italy', 'UK', 'USA', 'Germany', 'Monaco'), "
+    "pilote (ex. 'Jim Clark', 'Niki Lauda', 'Nelson Piquet'), nationalite (anglais : 'French', 'British', 'German', "
+    "'Brazilian'), date_naissance, ecurie (ex. 'Williams', 'Lotus', 'Brabham'), grille (place au départ), "
+    "position (1 = vainqueur, NULL = non classé), points, tours, statut, doc_id (ex. 'GP-1988-12').")
 
 
 class SearchArgs(BaseModel):
@@ -62,12 +62,12 @@ TOOL_SPECS = [
          "et renvoie une réponse rédigée avec ses sources. À utiliser pour raconter, expliquer ou définir. "
          "Ne sait PAS compter ni classer.",
          {"query": {"type": "string", "description": "Mots-clés ou question, en français."},
-          "season": {"type": "integer", "description": "Optionnel : seulement si la question cite une année précise, ex. 1996."}},
+          "season": {"type": "integer", "description": "Optionnel : seulement si la question cite une année précise, ex. 1988."}},
          ["query"]),
     spec("f1_stats", "Interroge la table des résultats avec UNE requête SQL SELECT (lecture seule). À utiliser pour "
          "compter, classer, trouver un vainqueur, une date ou une place sur la grille. " + SCHEMA_HELP +
          " Pour compter des COURSES (et non des lignes), utilise COUNT(DISTINCT doc_id). Exemple : SELECT pilote, COUNT(*) AS "
-         "victoires FROM resultats WHERE position = 1 AND circuit LIKE '%Monaco%' GROUP BY pilote ORDER BY victoires DESC LIMIT 3",
+         "victoires FROM resultats WHERE position = 1 AND circuit LIKE '%Monza%' GROUP BY pilote ORDER BY victoires DESC LIMIT 3",
          {"sql": {"type": "string", "description": "Requête SELECT sur la vue resultats."}}, ["sql"]),
     spec("calculator", "Calcule une expression arithmétique (+ - * / ** et parenthèses). Ex. '51 / 199 * 100'.",
          {"expression": {"type": "string"}}, ["expression"]),
@@ -77,7 +77,7 @@ TOOL_SPECS = [
     spec("final_answer", "Termine en donnant la réponse à l'utilisateur. C'est la SEULE façon de terminer.",
          {"answer": {"type": "string", "description": "Réponse courte en français."},
           "sources": {"type": "array", "items": {"type": "string"},
-                      "description": "doc_id consultés (ex. 'GP-1996-06') et/ou 'table'."},
+                      "description": "doc_id consultés (ex. 'GP-1988-12') et/ou 'table'."},
           "confidence": {"type": "string", "enum": ["haute", "moyenne", "faible"]}}, ["answer", "sources", "confidence"]),
 ]
 

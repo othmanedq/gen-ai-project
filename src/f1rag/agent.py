@@ -46,8 +46,8 @@ Outils :
 
 Choisir l'outil :
 - Compter, classer, trouver un vainqueur, une date, une place sur la grille → f1_stats.
-  Dates de la première et de la dernière victoire d'un pilote : SELECT MIN(date), MAX(date) FROM resultats WHERE pilote = 'Alain Prost' AND position = 1
-  Vainqueur d'une course : SELECT pilote, ecurie, grille FROM resultats WHERE saison = 1996 AND grand_prix LIKE '%Monaco%' AND position = 1
+  Dates de la première et de la dernière victoire d'un pilote : SELECT MIN(date), MAX(date) FROM resultats WHERE pilote = 'Jim Clark' AND position = 1
+  Vainqueur d'une course : SELECT pilote, ecurie, grille FROM resultats WHERE saison = 1988 AND grand_prix LIKE '%Italian%' AND position = 1
 - Raconter, expliquer, définir un terme → search.
 - Écart entre deux dates → days_between (cherche d'abord les deux dates avec f1_stats).
 - Dès que les observations contiennent la réponse → final_answer, avec les doc_id consultés ou "table" comme sources.
