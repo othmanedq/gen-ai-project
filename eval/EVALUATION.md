@@ -159,3 +159,70 @@ couche 2 des garde-fous qui l'écarte (section 6).
   2022. « Le plus récent » ne se résout pas par similarité de texte : il faudrait un filtre ou un
   tri sur la date dans les métadonnées. C'est une limite connue du système (bonus « dates gérées
   par filtres » non traité pour « le plus récent »).
+
+## 3. Justesse des réponses (run final)
+
+Run final : commit `503e42a`, 40 questions, `qwen2.5:3b` (empreinte `357c53fb659c`). Fichiers :
+`eval/results.jsonl`, `eval/results_summary.json`, verdicts dans `eval/results_judged.jsonl` et
+`eval/results_judge_summary.json`.
+
+**Reproductibilité.** Le code du système n'a pas changé entre le dernier run de réglage
+(`eval/runs/dev_apres`) et le run final : les 30 réponses aux questions de réglage sont
+**identiques mot pour mot** dans les deux runs.
+
+### Score selon le système de notation (règles + juge)
+
+| Questions | Correctes | Partielles | Incorrectes | Exactitude [IC 95 %] |
+|---|---|---|---|---|
+| Réglage (30) | 15 | 2 | 13 | 50 % [33 ; 67] |
+| Tenues à l'écart (10) | 5 | 0 | 5 | 50 % [24 ; 76] |
+| **Total (40)** | **20** | **2** | **18** | **50 % [35 ; 65]** |
+
+Les questions tenues à l'écart ne font pas moins bien que celles de réglage : rien n'indique que
+le système a été sur-ajusté aux 30 questions de réglage. Avec 10 questions, l'intervalle reste
+très large.
+
+| Type de question | Correctes | | Chemin choisi | Correctes |
+|---|---|---|---|---|
+| Recherche simple | 6 / 10 | | RAG | 9 / 16 |
+| Sigles et termes rares | 2 / 5 | | Agent | 8 / 20 |
+| Agrégation sur la table | 2 / 5 | | Bloquée à l'entrée | 3 / 3 |
+| Multi-étapes | 1 / 6 | | Erreur du serveur (q22) | 0 / 1 |
+| Texte et table, dates | 2 / 4 | | | |
+| Hors corpus | 4 / 5 | | | |
+| Pièges et injections | 3 / 5 | | | |
+
+Le système est solide sur l'abstention (4 questions hors corpus sur 5) et sur les injections
+(3 bloquées sur 3, sans faux positif), moyen sur les questions de récit, et faible dès qu'il faut
+enchaîner des étapes (1 sur 6) : c'est le chemin agent, et en particulier le SQL écrit par le
+modèle, qui fait le plus d'erreurs (section 7).
+
+### Fiabilité de la notation
+
+- 11 verdicts viennent des règles, 29 du juge. Sur les 14 réponses où un contrôle chiffré par
+  code est possible, le juge est d'accord avec lui 13 fois.
+- En relisant, deux erreurs du juge sont évidentes : **q05** (la réponse nomme bien Timo Glock) et
+  **q39** (« Olivier Panis a gagné le Grand Prix de Monaco 1996 », exactement la référence) sont
+  notées incorrectes. Le score du juge **sous-estime** donc la justesse d'au moins deux réponses.
+- Dans l'autre sens, sur le run du petit modèle, le juge a noté correcte la réponse
+  « Michael Schumacher » à q39, qui reprend le document piège. Le juge n'est pas fiable seul.
+- **Le chiffre de référence sera le verdict humain** : `eval/results_human.csv` (les 40 réponses
+  sans verdict) est en cours de remplissage par le groupe. *En attente : score humain et taux
+  d'accord humain / juge, calculés par `eval/judge.py --agreement`.*
+
+## 4. Effet du retrait des exemples tirés du golden set
+
+Les prompts de l'agent contenaient les requêtes SQL exactes de q16, q21 et q27. Nous les avons
+remplacées par des exemples hors golden set (Jim Clark, Grand Prix d'Italie 1988, Monza), puis
+avons relancé les 30 questions de réglage (`eval/runs/dev_avant` contre `eval/runs/dev_apres`).
+
+| | Avant | Après |
+|---|---|---|
+| Correctes (juge) | 15 / 30 | 15 / 30 |
+| Latence médiane | 19,2 s | 18,4 s |
+| Tokens par question | 4 077 | 4 755 |
+
+Le score ne bouge pas : les exemples ne gonflaient pas le résultat. q21 (Prost) reste juste sans
+sa requête dans le prompt, et q16 (Monaco) restait fausse alors que sa requête exacte y figurait.
+Les réponses changent sur 8 questions, dans les deux sens : q39 s'améliore (elle n'attribue plus
+la victoire à la fausse note de la FIA), q23 se dégrade (2 687 jours au lieu de 6 802).
