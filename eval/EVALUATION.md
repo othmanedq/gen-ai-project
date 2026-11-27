@@ -68,8 +68,9 @@ Trois sources, de la plus fiable à la moins fiable :
    température 0, pour les réponses rédigées. Il ne donne pas de note : il fait quatre observations
    validées par Pydantic (fait attendu, fait donné, faits présents, contradiction), et le verdict
    est déduit par le code.
-3. **Des verdicts humains** à l'aveugle (fiche sans les verdicts du juge), qui servent à mesurer
-   l'accord avec le juge et donnent le chiffre principal.
+3. **Des verdicts humains**, sur une fiche qui ne montre aucun verdict, donnés par les membres du
+   groupe qui n'avaient pas vu ceux du juge. Ils servent à mesurer l'accord avec le juge et
+   donnent le chiffre principal.
 
 Pourquoi cette construction : en notant seul, le juge trouvait 13 bonnes réponses sur 30 là où la
 lecture humaine en comptait 20, avec des erreurs nettes (abstentions justes notées fausses, texte
@@ -84,7 +85,8 @@ mêmes questions utilisent un bootstrap apparié (10 000 tirages). Quand l'inter
 nous ne concluons pas.
 
 Les générations sont faites à température 0 avec une graine fixe : relancé sur une autre machine,
-le run dev de référence a redonné la même réponse pour 28 questions sur 30. Répéter trois fois
+le run dev de référence a redonné la même réponse pour 29 questions sur 30 (seule q10 diffère),
+par rapport au run fait avant la reprise du projet (`eval/assistant_dev.jsonl`). Répéter trois fois
 chaque run n'aurait donc presque rien appris ; nous avons plutôt comparé des variantes.
 
 Matériel : MacBook M1, 8 Go de mémoire. Embeddings et reranking sur le processeur, modèle de
@@ -233,9 +235,12 @@ modèle, qui fait le plus d'erreurs (section 7).
   notées incorrectes. Le score du juge **sous-estime** donc la justesse d'au moins deux réponses.
 - Dans l'autre sens, sur le run du petit modèle, le juge a noté correcte la réponse
   « Michael Schumacher » à q39, qui reprend le document piège. Le juge n'est pas fiable seul.
-- **Le chiffre de référence sera le verdict humain** : `eval/results_human.csv` (les 40 réponses
-  sans verdict) est en cours de remplissage par le groupe. *En attente : score humain et taux
-  d'accord humain / juge, calculés par `eval/judge.py --agreement`.*
+- **Le chiffre de référence sera le verdict humain** : `eval/results_human.csv` (les 40 réponses,
+  sans aucun verdict) est remplie par Noa, Eyal, Elie et Gabriel, 10 réponses chacun, avant
+  d'ouvrir ce document ou les verdicts du juge. Othmane, qui a vu les verdicts du juge en
+  préparant ce document, ne note pas. Toute réponse notée par quelqu'un qui avait vu les verdicts
+  sera signalée ici. *En attente : score humain et taux d'accord humain / juge, calculés par
+  `eval/judge.py --agreement`.*
 
 ## 4. Effet du retrait des exemples tirés du golden set
 
@@ -283,6 +288,7 @@ deux fois moins de bonnes réponses, et ses erreurs sont plus graves : il repren
 | RAG | 16 | 17,8 s | 19,0 s | 31,5 s | 2 457 (2 312 + 144) | 1 | 0,0030 $ |
 | Agent | 20 | 22,3 s | 43,6 s | 298,7 s | 6 755 (6 374 + 381) | 3,0 | 0,0083 $ |
 | Bloquée | 3 | 0 s | 0 s | 0 s | 0 | 0 | 0 $ |
+| Erreur du serveur (q22) | 1 | 17,5 s | 17,5 s | 17,5 s | non enregistrés | 0 | non enregistré |
 | **Total** | **40** | **18,5 s** | **29,8 s** | **298,7 s** | **4 360** | **1,9** | **0,0054 $** |
 
 - Le **coût réel est nul** : tout tourne sur le portable. Le coût théorique (0,21 $ pour les
@@ -301,8 +307,10 @@ deux fois moins de bonnes réponses, et ses erreurs sont plus graves : il repren
 
 Le journal d'Ollama montre que le modèle est **rechargé à chaque changement de taille de
 contexte**. Le RAG et l'aiguilleur demandent 4 096 tokens (`NUM_CTX`), l'agent 8 192
-(`AGENT_NUM_CTX`) : pendant les runs, la taille alterne strictement entre les deux, et le journal
-du 27 novembre compte 215 chargements de modèle. Sur le chemin agent, chaque appel à l'outil
+(`AGENT_NUM_CTX`) : pendant les runs, la taille alterne strictement entre les deux. Le journal du
+27 novembre compte 215 chargements de modèle sur la journée, tous modèles confondus (juge et petit
+modèle compris) : le nombre exact de rechargements dus au générateur pendant le run final n'est
+pas isolé. Sur le chemin agent, chaque appel à l'outil
 `search` (qui passe par le RAG) provoque donc deux rechargements. Une seule taille de contexte
 pour tous les appels supprimerait ces rechargements ; nous ne l'avons pas appliquée, parce que le
 système était gelé avant le run final, et le gain n'est pas mesuré.
@@ -387,9 +395,10 @@ confiance « haute ». Bonne réponse : Max Verstappen, 18 ans.
   un âge.
 - Étapes 2 et 3 : il récupère la date de naissance de Prost et calcule 2026 − 1955 = 71.
 - Étape 4 : il répond « 21 ans », un nombre qui n'apparaît dans **aucune** observation.
-- **Causes : outil mal utilisé, puis génération infidèle aux observations.** Aucune recherche
-  dans les articles n'a été faite, alors que l'article du Grand Prix d'Espagne 2016 donne la
-  réponse.
+- **Causes : outil mal utilisé, puis génération infidèle aux observations.** L'agent n'a pas
+  cherché dans les articles, mais cela n'aurait pas suffi : aucun mode de recherche ne retrouve
+  les documents de référence de q09 (section 2). La table, elle, contient les dates de naissance
+  et de victoire, avec lesquelles une requête correcte donne la réponse.
 - Piste : vérifier par du code que chaque nombre de la réponse finale apparaît dans une
   observation, et refuser la réponse sinon.
 
