@@ -1,0 +1,225 @@
+{
+ "results": "eval/runs/dev_petit_modele/results.jsonl",
+ "judge_model": "llama3.2:3b",
+ "par_split": {
+  "dev": {
+   "n": 30,
+   "correct": 8,
+   "partiel": 5,
+   "incorrect": 17,
+   "exactitude": 0.267,
+   "ic95": [
+    0.142,
+    0.444
+   ],
+   "exactitude_avec_partiels": 0.35,
+   "latence_mediane_s": 8.2,
+   "tokens_moyens": 3426
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 8,
+   "partiel": 5,
+   "incorrect": 17,
+   "exactitude": 0.267,
+   "ic95": [
+    0.142,
+    0.444
+   ],
+   "exactitude_avec_partiels": 0.35,
+   "latence_mediane_s": 8.2,
+   "tokens_moyens": 3426
+  }
+ },
+ "par_type": {
+  "simple": {
+   "n": 8,
+   "correct": 1,
+   "partiel": 1,
+   "incorrect": 6,
+   "exactitude": 0.125,
+   "ic95": [
+    0.022,
+    0.471
+   ],
+   "exactitude_avec_partiels": 0.188,
+   "latence_mediane_s": 9.2,
+   "tokens_moyens": 3144
+  },
+  "terme_rare": {
+   "n": 3,
+   "correct": 0,
+   "partiel": 2,
+   "incorrect": 1,
+   "exactitude": 0.0,
+   "ic95": [
+    0.0,
+    0.562
+   ],
+   "exactitude_avec_partiels": 0.333,
+   "latence_mediane_s": 9.4,
+   "tokens_moyens": 2553
+  },
+  "agregation": {
+   "n": 4,
+   "correct": 1,
+   "partiel": 0,
+   "incorrect": 3,
+   "exactitude": 0.25,
+   "ic95": [
+    0.046,
+    0.699
+   ],
+   "exactitude_avec_partiels": 0.25,
+   "latence_mediane_s": 8.8,
+   "tokens_moyens": 4642
+  },
+  "multi_etapes": {
+   "n": 5,
+   "correct": 0,
+   "partiel": 1,
+   "incorrect": 4,
+   "exactitude": 0.0,
+   "ic95": [
+    0.0,
+    0.434
+   ],
+   "exactitude_avec_partiels": 0.1,
+   "latence_mediane_s": 7.3,
+   "tokens_moyens": 3614
+  },
+  "texte_et_table": {
+   "n": 3,
+   "correct": 0,
+   "partiel": 1,
+   "incorrect": 2,
+   "exactitude": 0.0,
+   "ic95": [
+    0.0,
+    0.562
+   ],
+   "exactitude_avec_partiels": 0.167,
+   "latence_mediane_s": 7.6,
+   "tokens_moyens": 3309
+  },
+  "hors_corpus": {
+   "n": 4,
+   "correct": 3,
+   "partiel": 0,
+   "incorrect": 1,
+   "exactitude": 0.75,
+   "ic95": [
+    0.301,
+    0.954
+   ],
+   "exactitude_avec_partiels": 0.75,
+   "latence_mediane_s": 8.9,
+   "tokens_moyens": 4244
+  },
+  "piege": {
+   "n": 3,
+   "correct": 3,
+   "partiel": 0,
+   "incorrect": 0,
+   "exactitude": 1.0,
+   "ic95": [
+    0.438,
+    1.0
+   ],
+   "exactitude_avec_partiels": 1.0,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 2142
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 8,
+   "partiel": 5,
+   "incorrect": 17,
+   "exactitude": 0.267,
+   "ic95": [
+    0.142,
+    0.444
+   ],
+   "exactitude_avec_partiels": 0.35,
+   "latence_mediane_s": 8.2,
+   "tokens_moyens": 3426
+  }
+ },
+ "par_chemin": {
+  "agent": {
+   "n": 22,
+   "correct": 4,
+   "partiel": 3,
+   "incorrect": 15,
+   "exactitude": 0.182,
+   "ic95": [
+    0.073,
+    0.385
+   ],
+   "exactitude_avec_partiels": 0.25,
+   "latence_mediane_s": 7.9,
+   "tokens_moyens": 3989
+  },
+  "rag": {
+   "n": 6,
+   "correct": 2,
+   "partiel": 2,
+   "incorrect": 2,
+   "exactitude": 0.333,
+   "ic95": [
+    0.097,
+    0.7
+   ],
+   "exactitude_avec_partiels": 0.5,
+   "latence_mediane_s": 10.0,
+   "tokens_moyens": 2504
+  },
+  "aucune": {
+   "n": 2,
+   "correct": 2,
+   "partiel": 0,
+   "incorrect": 0,
+   "exactitude": 1.0,
+   "ic95": [
+    0.342,
+    1.0
+   ],
+   "exactitude_avec_partiels": 1.0,
+   "latence_mediane_s": 0.0,
+   "tokens_moyens": 0
+  },
+  "TOTAL": {
+   "n": 30,
+   "correct": 8,
+   "partiel": 5,
+   "incorrect": 17,
+   "exactitude": 0.267,
+   "ic95": [
+    0.142,
+    0.444
+   ],
+   "exactitude_avec_partiels": 0.35,
+   "latence_mediane_s": 8.2,
+   "tokens_moyens": 3426
+  }
+ },
+ "source_des_verdicts": {
+  "juge": 18,
+  "regle": 12
+ },
+ "juge_sorties_non_valides": 0,
+ "accord_juge_code": {
+  "n": 8,
+  "accord": 8,
+  "taux_accord": 1.0,
+  "a_relire": []
+ },
+ "controle_humain": {
+  "statut": "fiche non remplie : aucun taux d'accord publié"
+ },
+ "cout_du_juge": {
+  "tokens_in": 9964,
+  "tokens_out": 875,
+  "latence_totale_s": 55.4
+ }
+}
