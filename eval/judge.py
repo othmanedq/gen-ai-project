@@ -209,8 +209,14 @@ def write_human_sheet(rows: list[dict], path: Path) -> None:
 def agreement(judged: list[dict], sheet: Path) -> dict:
     """Score humain, et accord humain / système de notation (global et sur les seuls verdicts du juge)."""
     by_id = {r["id"]: r for r in judged}
-    with sheet.open(encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
+    # Excel et Numbers en français enregistrent souvent avec des points-virgules et un BOM : on accepte les deux.
+    # Le séparateur est déduit de la ligne d'en-tête ; les guillemets restent les guillemets doubles
+    # standard (la détection automatique prenait l'apostrophe française pour un guillemet).
+    with sheet.open(encoding="utf-8-sig", newline="") as handle:
+        header = handle.readline()
+        handle.seek(0)
+        delimiter = max(",;\t", key=header.count)
+        rows = list(csv.DictReader(handle, delimiter=delimiter))
     column = next((c for c in (rows[0] if rows else {}) if c.startswith("verdict_humain")), None)
     filled = [r for r in rows if column and r[column].strip().lower() in VERDICTS and r["id"] in by_id]
     if not filled:
