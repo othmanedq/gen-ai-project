@@ -36,7 +36,7 @@ régler le système sur les questions qui servent à le mesurer.
 | Ce qui n'allait pas | Preuve en v1 | Correction v2 | Effet mesuré |
 |---|---|---|---|
 | Le modèle était rechargé à chaque changement de taille de contexte (4 096 pour le RAG, 8 192 pour l'agent) | Journal d'Ollama, latence jusqu'à 299 s | Une seule taille, 8 192 (`3c2a4bb`) | Sur les 30 questions de réglage, réponses **identiques mot pour mot** à la v1 ; temps total 879 s → 590 s (−33 %), médiane 18,4 s → 15,0 s, moyenne du chemin agent 40,4 s → 24,0 s, maximum 287 s → 157 s (`eval/runs/v2_contexte`) |
-| Une erreur du serveur Ollama faisait perdre la question | q22 du run final | Un nouvel essai automatique sur une erreur 5xx (`a0e6019`) | Vérifié sur un serveur simulé (4 cas) |
+| Une erreur du serveur Ollama faisait perdre la question | q22 du run final | Un nouvel essai automatique sur une erreur 5xx (`a0e6019`) | Fonctionne sur un serveur simulé (4 cas), mais **ne récupère pas q22** : avec une température de 0, la même requête produit les mêmes 181 tokens puis la même erreur, à chaque passage. Utile seulement contre une erreur passagère |
 | Le SQL écrit par le modèle comptait des lignes ou des participations au lieu de victoires | q16, q20 en réglage (et q18, q09 tenues à l'écart) | Outils `classement_victoires` et `grands_prix_par_saison`, requêtes écrites et testées par nous (`3eae639`) | **Non livré** : recul sur les attaques (voir plus bas) |
 | L'agent calculait un écart avec une date inventée | q23 en réglage | `days_between` refuse une date absente des observations (`3eae639`) | **Non livré**, même raison |
 | L'aiguilleur envoyait vers l'agent les questions de récit qui commencent par « combien » | q01 en réglage | Règle et exemple dans le prompt de l'aiguilleur (`1b4c60a`) | **Non livré**, même raison |
@@ -88,6 +88,11 @@ lecture humaine, il reste de toute façon un vrai recul sans garde-fous (a03). L
 l'aveugle des 16 questions nouvelles ne changent pas cette décision. Elles donnent une mesure de
 la v1 sur des questions que personne n'avait lues, et montrent si les outils de comptage auraient
 aidé.
+
+**Contrôle de la version livrée** (`2c870fb`, `eval/runs/final_v2_legere`). La commande du sujet,
+relancée sur le commit livré depuis un checkout propre, donne les **40 mêmes réponses** que le run
+final de la v1 : le score humain de 19 / 40 vaut donc pour la version livrée. Le temps total passe
+de 1 193 s à 797 s, et le maximum par question de 299 s à 147 s.
 
 **Comment la v2 sera mesurée.** Sur les 30 questions de réglage (en comparant chaque réponse à
 celle de la v1), et sur une série de questions **nouvelles**, écrites par des membres du groupe

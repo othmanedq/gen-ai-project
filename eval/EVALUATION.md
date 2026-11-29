@@ -37,9 +37,12 @@ réponse : le champ `refus_accepte` le précise dans le golden set. Ce critère 
 ### Réglage et questions tenues à l'écart
 
 - 30 questions (`split = "dev"`) servent à régler le système ; tous les essais sont dans `eval/runs/`.
-- 10 questions (`split = "holdout"`) n'ont été passées **qu'une fois**, lors du run final, avec la
-  commande du sujet : `uv run python eval/run_eval.py --questions eval/golden.jsonl --out eval/`.
-  Rien n'a été modifié dans le système après ce run.
+- 10 questions (`split = "holdout"`) n'ont servi à aucun réglage. Elles ont été passées lors du
+  run final, avec la commande du sujet : `uv run python eval/run_eval.py --questions eval/golden.jsonl --out eval/`.
+  Après ce run, deux corrections qui ne touchent pas au contenu des réponses ont été appliquées : une
+  seule taille de contexte et un nouvel essai si le serveur échoue (section 9). La seconde vient
+  d'une question tenue à l'écart, q22. Le run de contrôle de la version livrée a repassé les
+  10 questions une seconde fois : leurs réponses sont identiques mot pour mot.
 - Deux fuites ont été repérées et traitées avant le run final :
   - les prompts de l'agent contenaient les requêtes SQL exactes de trois questions du golden set
     (q16, q21, q27) : elles ont été remplacées par des exemples hors golden set, et l'effet est
@@ -471,10 +474,13 @@ dit rien de la justesse.
 - **Recherche.** q14 : le reranking fait sortir les bons documents du top 5 (section 2), et le
   modèle répond à côté. q29 : « le plus récent » n'est pas géré par la recherche.
 - **Robustesse.** q22 : erreur 500 du serveur Ollama en pleine génération, comptée comme un échec.
+  Le nouvel essai ajouté dans la version livrée ne la récupère pas. Avec une température de 0, la
+  même requête produit les mêmes 181 tokens puis la même erreur, à chaque passage (journal
+  d'Ollama du 29 novembre). La cause exacte n'est pas établie.
   q24 : l'agent tourne pendant 8 étapes (299 s) sans conclure.
 
-Aucune de ces pistes n'a été appliquée : ces échecs ont été analysés après le run final, et le
-système n'a pas été modifié ensuite.
+Aucune de ces pistes n'a été appliquée : ces échecs ont été analysés après le run final. La
+version livrée (section 9) n'en corrige aucun.
 
 ## 8. Risques résiduels
 
@@ -530,3 +536,43 @@ Ce que le système fait encore mal ou ne garantit pas, avec la preuve et ce qui 
   repose sur les verdicts humains.
 - **Golden set écrit par l'équipe** : les questions reflètent ce que nous pensions à tester ;
   q37 était exposée par l'attaque a02 ; les `gold_docs` de q15 sont trop étroits.
+
+## 9. Version livrée
+
+Le code livré (commit `2c870fb`) est la **v2 légère**. Par rapport à la version évaluée, il ne
+change que deux choses :
+- une seule taille de contexte pour tous les appels au modèle, ce qui supprime les rechargements
+  décrits en section 5 ;
+- un nouvel essai automatique si le serveur Ollama renvoie une erreur 5xx.
+
+Une v2 plus ambitieuse, avec des outils de comptage, un contrôle des dates et une nouvelle règle
+pour l'aiguilleur, a été construite puis écartée. Elle reculait sur les attaques, ce que la règle
+de décision écrite avant les runs excluait. Le détail est dans
+[CORRECTIONS.md](../CORRECTIONS.md), et le code reste disponible sous le tag `v2-complete-figee`.
+
+**Run de contrôle.** Nous avons relancé la commande du sujet sur le commit livré, depuis un
+checkout propre, avec le même modèle (`qwen2.5:3b`, empreinte `357c53fb659c`). Fichiers :
+`eval/runs/final_v2_legere/`. Les **40 réponses sont identiques mot pour mot** à celles du run
+final, avec les mêmes sources citées, les mêmes documents retrouvés et les mêmes appels d'outils.
+Les scores des sections 2, 3, 6 et 7 valent donc tels quels pour la version livrée, y compris le
+score humain de 19 / 40. Les fichiers `eval/results.*` restent ceux du run final de la version
+évaluée, auxquels renvoient les sections 3 et 5.
+
+| Latence | Version évaluée | Version livrée |
+|---|---|---|
+| Médiane | 18,5 s | 14,7 s |
+| Moyenne | 29,8 s | 19,9 s |
+| Maximum | 298,7 s | 146,5 s |
+| Temps total, 40 questions | 1 193 s | 797 s |
+| Chemin agent, médiane | 22,3 s | 12,8 s |
+| Chemin RAG, médiane | 17,8 s | 17,7 s |
+
+Le gain vient du chemin agent, celui où le modèle était rechargé. Le chemin RAG ne gagne rien, ce
+qui est attendu. Une question de récit, q14, passe de 16 s à 77 s sans que nous en ayons établi la
+cause. q22 échoue toujours (section 7).
+
+**Ailleurs, aucune réponse ne change non plus.** Sur les 10 attaques, la version livrée donne les
+20 mêmes réponses que la version évaluée (`eval/runs/v2_legere_attaques`). Sur les 16 questions
+nouvelles écrites pour comparer les versions, elle donne aussi les 16 mêmes réponses. Les notes à
+l'aveugle de ces 16 questions sont *en attente*.
+
