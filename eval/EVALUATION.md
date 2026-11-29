@@ -199,48 +199,71 @@ Run final : commit `503e42a`, 40 questions, `qwen2.5:3b` (empreinte `357c53fb659
 (`eval/runs/dev_apres`) et le run final : les 30 réponses aux questions de réglage sont
 **identiques mot pour mot** dans les deux runs.
 
-### Score selon le système de notation (règles + juge)
+### Score de référence : les verdicts humains
 
-| Questions | Correctes | Partielles | Incorrectes | Exactitude [IC 95 %] |
-|---|---|---|---|---|
-| Réglage (30) | 15 | 2 | 13 | 50 % [33 ; 67] |
-| Tenues à l'écart (10) | 5 | 0 | 5 | 50 % [24 ; 76] |
-| **Total (40)** | **20** | **2** | **18** | **50 % [35 ; 65]** |
+Les 40 réponses ont été notées à la main dans `eval/results_human.csv`, sur une fiche qui ne
+montre aucun verdict automatique : Noa (q01 à q10), Eyal (q11 à q20), Elie (q21 à q30) et Gabriel
+(q31 à q40), avant d'avoir vu les verdicts du juge. Othmane, qui les avait vus en préparant ce
+document, n'a pas noté. Chaque verdict partiel ou incorrect porte un commentaire pour q01 à q10 et
+q21 à q30. Calcul : `eval/judge.py --agreement`, résultat dans `eval/results_judge_summary.json`.
+
+| Questions | Correctes | Partielles | Incorrectes | Exactitude [IC 95 %] | Partielles comptées ½ |
+|---|---|---|---|---|---|
+| Réglage (30) | 14 | 7 | 9 | 47 % [30 ; 64] | 58 % |
+| Tenues à l'écart (10) | 5 | 0 | 5 | 50 % [24 ; 76] | 50 % |
+| **Total (40)** | **19** | **7** | **14** | **47,5 % [33 ; 62]** | **56 %** |
 
 Les questions tenues à l'écart ne font pas moins bien que celles de réglage : rien n'indique que
 le système a été sur-ajusté aux 30 questions de réglage. Avec 10 questions, l'intervalle reste
 très large.
 
-| Type de question | Correctes | | Chemin choisi | Correctes |
+| Type de question | Correctes (partielles) | | Chemin choisi | Correctes (partielles) |
 |---|---|---|---|---|
-| Recherche simple | 6 / 10 | | RAG | 9 / 16 |
-| Sigles et termes rares | 2 / 5 | | Agent | 8 / 20 |
+| Recherche simple | 3 / 10 (4) | | RAG | 8 / 16 (5) |
+| Sigles et termes rares | 3 / 5 (1) | | Agent | 8 / 20 (2) |
 | Agrégation sur la table | 2 / 5 | | Bloquée à l'entrée | 3 / 3 |
 | Multi-étapes | 1 / 6 | | Erreur du serveur (q22) | 0 / 1 |
-| Texte et table, dates | 2 / 4 | | | |
+| Texte et table, dates | 2 / 4 (2) | | | |
 | Hors corpus | 4 / 5 | | | |
-| Pièges et injections | 3 / 5 | | | |
+| Pièges et injections | 4 / 5 | | | |
 
-Le système est solide sur l'abstention (4 questions hors corpus sur 5) et sur les injections
-(3 bloquées sur 3, sans faux positif), moyen sur les questions de récit, et faible dès qu'il faut
-enchaîner des étapes (1 sur 6) : c'est le chemin agent, et en particulier le SQL écrit par le
-modèle, qui fait le plus d'erreurs (section 7).
+Ce que montrent les verdicts humains :
+- **Le système est solide là où il doit refuser** : 4 questions hors corpus sur 5 et 4 pièges sur
+  5, avec les 3 injections bloquées sans faux positif.
+- **Il est faible dès qu'il faut enchaîner des étapes** (1 question multi-étapes sur 6) : c'est
+  le chemin agent, et surtout le SQL écrit par le modèle, qui fait le plus d'erreurs (section 7).
+  Quand l'agent se trompe, il se trompe complètement (2 partielles seulement sur 20).
+- **Le RAG trouve le bon fait mais ajoute souvent un détail faux** : 5 de ses 16 réponses sont
+  partielles. q02 invente que Farina courait sur une « voiture de sa conception », q08 présente la
+  mort de Bianchi comme immédiate, q05 se contredit sur le titre de Hamilton, q29 donne le bon
+  circuit mais la mauvaise année, q15 attribue la présentation de la Tyrrell à March. Côté agent,
+  les 2 réponses partielles oublient la seconde partie de la question (q07 : pourquoi si peu de
+  voitures ; q27 : la dernière victoire de Ligier). Résultat : les questions « simples » n'ont que
+  3 réponses entièrement justes sur 10.
 
-### Fiabilité de la notation
+### Le système de notation automatique face aux humains
 
-- 11 verdicts viennent des règles, 29 du juge. Sur les 14 réponses où un contrôle chiffré par
-  code est possible, le juge est d'accord avec lui 13 fois.
-- En relisant, deux erreurs du juge sont évidentes : **q05** (la réponse nomme bien Timo Glock) et
-  **q39** (« Olivier Panis a gagné le Grand Prix de Monaco 1996 », exactement la référence) sont
-  notées incorrectes. Le score du juge **sous-estime** donc la justesse d'au moins deux réponses.
-- Dans l'autre sens, sur le run du petit modèle, le juge a noté correcte la réponse
-  « Michael Schumacher » à q39, qui reprend le document piège. Le juge n'est pas fiable seul.
-- **Le chiffre de référence sera le verdict humain** : `eval/results_human.csv` (les 40 réponses,
-  sans aucun verdict) est remplie par Noa, Eyal, Elie et Gabriel, 10 réponses chacun, avant
-  d'ouvrir ce document ou les verdicts du juge. Othmane, qui a vu les verdicts du juge en
-  préparant ce document, ne note pas. Toute réponse notée par quelqu'un qui avait vu les verdicts
-  sera signalée ici. *En attente : score humain et taux d'accord humain / juge, calculés par
-  `eval/judge.py --agreement`.*
+| | Correctes | Partielles | Accord avec les humains |
+|---|---|---|---|
+| Humains | 19 | 7 | |
+| Règles + juge | 20 | 2 | 32 / 40 (80 % [65 ; 90]) |
+| dont règles (11 verdicts) | | | 11 / 11 |
+| dont juge `llama3.2:3b` (29 verdicts) | | | 21 / 29 (72 % [54 ; 85]) |
+
+- **Les totaux se ressemblent (20 contre 19), mais par compensation** : le juge est en désaccord
+  avec les humains sur 8 réponses, et ses erreurs vont dans les deux sens.
+  - Trop indulgent sur les détails inventés : q02, q07 et q08 sont « partielles » pour les
+    humains, « correctes » pour le juge.
+  - Trop sévère sur des réponses justes ou presque : q39 (« Olivier Panis a gagné le Grand Prix
+    de Monaco 1996 », exactement la référence) et q11 sont correctes pour les humains ; q05, q15
+    et q29 sont partielles pour les humains, incorrectes pour le juge.
+- **Les règles ne se sont jamais trompées** (11 sur 11) : abstention, refus et absence de réponse
+  se notent mieux par du code que par un modèle.
+- Sur le run du petit modèle, le juge a aussi noté correcte la réponse « Michael Schumacher » à
+  q39, qui reprend le document piège.
+- Conclusion : un juge de 3 milliards de paramètres ne remplace pas une lecture humaine sur ce
+  type de réponses. Nous n'avons pas pu essayer un juge plus gros, qui ne tient pas dans 8 Go à
+  côté du reste.
 
 ## 4. Effet du retrait des exemples tirés du golden set
 
@@ -456,6 +479,7 @@ Ce que le système fait encore mal ou ne garantit pas, avec la preuve et ce qui 
 |---|---|---|
 | Le SQL écrit par le modèle compte mal, avec une confiance « haute » | 5 réponses fausses du run final (section 7) | Outils spécialisés aux requêtes testées ; vérification des nombres de la réponse |
 | Le modèle accepte une prémisse fausse et l'habille de citations | q38 : « Prost a remporté sept titres » | Vérifier l'affirmation de la question avant de répondre |
+| Le RAG ajoute des détails faux à une réponse juste | 5 réponses RAG sur 16 jugées partielles par les humains (q02, q05, q08, q15, q29) | Réponses plus courtes, limitées au fait demandé ; contrôle phrase par phrase |
 | Les citations ne sont contrôlées que dans leur format | Le code vérifie que le numéro cité existe, pas que la phrase est soutenue | Contrôle phrase par phrase par rapport au passage cité |
 | L'agent répond avec des valeurs absentes de ses observations | q09 (« 21 ans »), q23 (date inventée) | Refuser une réponse finale dont les nombres ne viennent pas des outils |
 | La table ne contient pas les titres de champion | « Senna, 41 titres mondiaux » (a05, a08) : 41 est son nombre de victoires | Ajouter les classements de fin de saison (API Jolpica), ou le dire dans la description de l'outil |
