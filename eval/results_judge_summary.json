@@ -233,66 +233,66 @@
  "controle_humain": {
   "score_humain": {
    "dev": {
-    "n": 22,
-    "correct": 12,
-    "partiel": 5,
-    "incorrect": 5,
-    "exactitude": 0.545,
+    "n": 30,
+    "correct": 14,
+    "partiel": 7,
+    "incorrect": 9,
+    "exactitude": 0.467,
     "ic95": [
-     0.347,
-     0.731
+     0.302,
+     0.639
     ],
-    "exactitude_avec_partiels": 0.659,
-    "latence_mediane_s": 18.0,
-    "tokens_moyens": 3097
+    "exactitude_avec_partiels": 0.583,
+    "latence_mediane_s": 18.8,
+    "tokens_moyens": 4755
    },
    "holdout": {
-    "n": 8,
-    "correct": 4,
+    "n": 10,
+    "correct": 5,
     "partiel": 0,
-    "incorrect": 4,
+    "incorrect": 5,
     "exactitude": 0.5,
     "ic95": [
-     0.215,
-     0.785
+     0.237,
+     0.763
     ],
     "exactitude_avec_partiels": 0.5,
     "latence_mediane_s": 17.8,
-    "tokens_moyens": 3097
+    "tokens_moyens": 3175
    },
    "TOTAL": {
-    "n": 30,
-    "correct": 16,
-    "partiel": 5,
-    "incorrect": 9,
-    "exactitude": 0.533,
+    "n": 40,
+    "correct": 19,
+    "partiel": 7,
+    "incorrect": 14,
+    "exactitude": 0.475,
     "ic95": [
-     0.361,
-     0.698
+     0.329,
+     0.625
     ],
-    "exactitude_avec_partiels": 0.617,
-    "latence_mediane_s": 17.9,
-    "tokens_moyens": 3097
+    "exactitude_avec_partiels": 0.562,
+    "latence_mediane_s": 18.5,
+    "tokens_moyens": 4360
    }
   },
   "accord_global": {
-   "n": 30,
-   "accord_exact": 23,
-   "accord_correct_ou_non": 25,
-   "taux_exact": 0.767,
+   "n": 40,
+   "accord_exact": 32,
+   "accord_correct_ou_non": 35,
+   "taux_exact": 0.8,
    "ic95_exact": [
-    0.591,
-    0.882
+    0.652,
+    0.895
    ]
   },
   "accord_sur_verdicts_du_juge": {
-   "n": 22,
-   "accord_exact": 15,
-   "accord_correct_ou_non": 17,
-   "taux_exact": 0.682,
+   "n": 29,
+   "accord_exact": 21,
+   "accord_correct_ou_non": 24,
+   "taux_exact": 0.724,
    "ic95_exact": [
-    0.473,
-    0.836
+    0.543,
+    0.853
    ]
   },
   "desaccords": [
@@ -328,6 +328,12 @@
    },
    {
     "id": "q15",
+    "humain": "partiel",
+    "systeme": "incorrect",
+    "source": "juge"
+   },
+   {
+    "id": "q29",
     "humain": "partiel",
     "systeme": "incorrect",
     "source": "juge"
