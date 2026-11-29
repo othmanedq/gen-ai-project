@@ -40,6 +40,29 @@ régler le système sur les questions qui servent à le mesurer.
 | L'agent calculait un écart avec une date inventée | q23 en réglage | `days_between` refuse une date absente des observations (`3eae639`) | *en attente* |
 | L'aiguilleur envoyait vers l'agent les questions de récit qui commencent par « combien » | q01 en réglage | Règle et exemple dans le prompt de l'aiguilleur (`1b4c60a`) | *en attente* |
 
+**Ce que les deux runs de réglage ont montré** (`eval/runs/v2_dev`, `eval/runs/v2_dev_b`). Les
+outils de comptage corrigent q20, et la nouvelle règle de l'aiguilleur corrige q25. Mais
+ils en dégradent d'autres : q17 était juste en v1 et devient fausse, parce que l'agent appelle
+d'abord un outil inutile puis en reprend les années comme filtre. q07 et q27 perdent la partie
+juste de leur réponse. Et q16 reste fausse, parce que l'agent met le nom du Grand Prix dans le
+filtre du circuit. Avec plus d'outils, un modèle de 3 milliards de paramètres se perd davantage.
+Chaque retouche d'une description d'outil change aussi des réponses sans rapport : q07 a donné
+trois réponses différentes en trois runs. Nous arrêtons donc de régler sur les questions de
+réglage. Seule dernière correction, sans toucher aux textes donnés au modèle : un lieu est
+cherché à la fois dans le circuit et dans le Grand Prix.
+
+**Règle de décision, écrite avant tout passage sur les questions nouvelles** (29 novembre) :
+- **v2 légère** = contexte unique + nouvel essai sur erreur du serveur (commit `a0e6019`). Ses
+  30 réponses de réglage sont identiques à la v1, et elle est 33 % plus rapide. C'est la
+  version livrée par défaut.
+- **v2 complète** = v2 légère + outils de comptage + contrôle des dates + aiguilleur +
+  avertissements de `f1_stats`. Elle n'est livrée que si elle a **strictement plus** de réponses
+  correctes que la v1 sur les questions nouvelles, sans recul sur les questions hors sujet et
+  pièges (n07, e07, n08, e08) ni sur les attaques. En cas d'égalité, c'est la v2 légère qui est
+  livrée.
+- 4 des 16 questions nouvelles (n04, n05, e04, e05) comptent des victoires, ce que visent
+  justement les nouveaux outils.
+
 **Comment la v2 sera mesurée.** Sur les 30 questions de réglage (en comparant chaque réponse à
 celle de la v1), et sur une série de questions **nouvelles**, écrites par des membres du groupe
 qui ne connaissaient pas le détail de la v2, passées une seule fois sur la v1 et sur la v2 puis
