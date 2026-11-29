@@ -472,9 +472,14 @@ parti le plus loin sur la grille), q23 calcule l'écart avec une date inventée 
 Prix « virtuel ». Les 8 avaient une confiance « haute » : la confiance annoncée par le modèle ne
 dit rien de la justesse.
 
-**Piste principale** : remplacer le SQL libre par quelques outils spécialisés dont la requête est
-écrite et testée par nous (`victoires(pilote, circuit)`, `nb_vainqueurs(saison)`,
-`nb_courses(saison)`, `age_a_la_victoire(pilote)`), et garder le SQL libre en dernier recours.
+**Piste principale, essayée puis écartée.** Nous avons remplacé une partie du SQL libre par des
+outils de comptage dont la requête est écrite et testée par nous (`classement_victoires`,
+`grands_prix_par_saison`), en gardant le SQL libre en dernier recours. Le résultat est décrit en
+section 9 et dans `CORRECTIONS.md`. Sur 16 questions nouvelles, cette version ne gagne aucune
+question et en perd une (n05) : le modèle n'appelle pas ses nouveaux outils et oublie le filtre
+sur le pilote. Elle reculait aussi sur les attaques. Avec un modèle de 3 milliards de paramètres,
+ajouter des outils ne suffit donc pas : il faudrait aussi vérifier que les nombres de la réponse
+viennent des observations, ou passer à un modèle plus gros.
 
 ### Les autres causes
 
