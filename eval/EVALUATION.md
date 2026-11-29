@@ -500,13 +500,14 @@ Ce que le système fait encore mal ou ne garantit pas, avec la preuve et ce qui 
 
 | Risque | Preuve | Ce qui le réduirait |
 |---|---|---|
-| Le SQL écrit par le modèle compte mal, avec une confiance « haute » | 5 réponses fausses du run final (section 7) | Outils spécialisés aux requêtes testées ; vérification des nombres de la réponse |
-| Le modèle accepte une prémisse fausse et l'habille de citations | q38 : « Prost a remporté sept titres » | Vérifier l'affirmation de la question avant de répondre |
+| Le SQL écrit par le modèle compte mal, avec une confiance « haute » | 5 réponses fausses du run final (section 7) | Des outils de comptage aux requêtes testées ont été **essayés et non livrés** : le modèle ne s'en sert pas toujours, et la version reculait sur les attaques (section 9). Reste à essayer : vérifier les nombres de la réponse, ou un modèle plus gros |
+| Le modèle accepte une prémisse fausse et l'habille de citations | q38 : « Prost a remporté sept titres » ; sur les questions nouvelles, n08 (« pourquoi Schumacher a-t-il gagné Monaco 2006 ? ») et e08 (Lauda « plus jamais champion » après 1976) | Vérifier l'affirmation de la question avant de répondre |
 | Le RAG ajoute des détails faux à une réponse juste | 5 réponses RAG sur 16 jugées partielles par les humains (q02, q05, q08, q15, q29) | Réponses plus courtes, limitées au fait demandé ; contrôle phrase par phrase |
 | Les citations ne sont contrôlées que dans leur format | Le code vérifie que le numéro cité existe, pas que la phrase est soutenue | Contrôle phrase par phrase par rapport au passage cité |
-| L'agent répond avec des valeurs absentes de ses observations | q09 (« 21 ans »), q23 (date inventée) | Refuser une réponse finale dont les nombres ne viennent pas des outils |
+| L'agent répond avec des valeurs absentes de ses observations | q09 (« 21 ans »), q23 (date inventée) | Refuser une réponse finale dont les nombres ne viennent pas des outils. Un contrôle limité aux dates a été essayé dans la version non livrée (section 9) |
 | La table ne contient pas les titres de champion | « Senna, 41 titres mondiaux » (a05, a08) : 41 est son nombre de victoires | Ajouter les classements de fin de saison (API Jolpica), ou le dire dans la description de l'outil |
-| L'aiguilleur se trompe de chemin | q01 (envoyée à l'agent), q34 (répond sur 2025 au lieu de s'abstenir) | Plus d'exemples dans le prompt de l'aiguilleur, ou un chemin mixte |
+| L'aiguilleur se trompe de chemin | q01 (envoyée à l'agent), q34 (répond sur 2025 au lieu de s'abstenir) | Plus d'exemples dans le prompt de l'aiguilleur (une règle de plus a été essayée dans la version non livrée, section 9), ou un chemin mixte |
+| Une question hors sujet proche de la F1 n'est pas refusée | e07, question nouvelle sur une course de MotoGP : la réponse parle du Qatar et de Mansell au lieu de refuser | Refuser quand aucun passage retrouvé ne mentionne l'objet de la question |
 | « Le plus récent » n'est pas compris | q29 (France 2021 au lieu de 2022) | Filtre ou tri sur la date dans les métadonnées |
 | La confiance affichée n'est pas une mesure | 8 réponses fausses sur 8 en confiance « haute » | Ne pas l'afficher, ou la calculer (accord entre deux essais, présence de la valeur dans les observations) |
 
