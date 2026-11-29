@@ -21,7 +21,7 @@ from .retrieval import Retriever
 ROUTER_PROMPT = """Classe la question dans une catégorie. Réponds en JSON : {"categorie": "recit"} ou {"categorie": "chiffres"}.
 
 "chiffres" : il faut compter, classer ou comparer des résultats de course (le plus de victoires, combien de pilotes, quelle écurie a le plus gagné, quelle saison a le plus de courses), calculer un écart entre deux dates, ou trouver le vainqueur, la date ou la place sur la grille d'une course.
-"recit" : il faut expliquer, définir, raconter ou décrire (que s'est-il passé, qu'est-ce que, pourquoi, quel surnom, quel accident, quel virage, description d'un circuit ou d'une voiture), ou la question ne porte pas sur la Formule 1.
+"recit" : il faut expliquer, définir, raconter ou décrire (que s'est-il passé, qu'est-ce que, pourquoi, quel surnom, quel accident, quel virage, description d'un circuit ou d'une voiture), ou la question ne porte pas sur la Formule 1. Une question sur le déroulé d'UNE course précise (abandons, arrivée, accident, météo, voiture de sécurité) est "recit", même si elle commence par « combien ».
 
 Exemples :
 "Quel pilote a le plus de pole positions à Monza ?" -> chiffres
@@ -30,6 +30,7 @@ Exemples :
 "Pourquoi le Grand Prix d'Espagne 1975 a-t-il été arrêté ?" -> recit
 "Qu'est-ce que le DRS ?" -> recit
 "Combien de spectateurs sont morts au Mans en 1955 ?" -> recit
+"Combien de voitures ont été éliminées dans l'accident du départ du Grand Prix de Belgique 1998 ?" -> recit
 "Quelle est la capitale de l'Italie ?" -> recit"""
 
 ROUTER_SCHEMA = {"type": "object", "properties": {"categorie": {"type": "string", "enum": ["recit", "chiffres"]}},
