@@ -45,7 +45,9 @@ Outils :
 {describe_tools()}
 
 Choisir l'outil :
-- Compter, classer, trouver un vainqueur, une date, une place sur la grille → f1_stats.
+- Compter ou classer des VICTOIRES (qui a le plus gagné, combien de victoires, combien de vainqueurs différents) → classement_victoires.
+- Compter des Grands Prix par saison (quelle saison a le plus de courses) → grands_prix_par_saison.
+- Trouver un vainqueur, une date, une date de naissance, une place sur la grille → f1_stats.
   Dates de la première et de la dernière victoire d'un pilote : SELECT MIN(date), MAX(date) FROM resultats WHERE pilote = 'Jim Clark' AND position = 1
   Vainqueur d'une course : SELECT pilote, ecurie, grille FROM resultats WHERE saison = 1988 AND grand_prix LIKE '%Italian%' AND position = 1
 - Raconter, expliquer, définir un terme → search.

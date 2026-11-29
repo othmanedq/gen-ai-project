@@ -51,6 +51,40 @@ class FinalArgs(BaseModel):
     confidence: Literal["haute", "moyenne", "faible"] = "moyenne"
 
 
+# v2 : outils de comptage dont la requête est écrite et testée par nous. En v1, 5 des 8 réponses fausses de l'agent
+# venaient d'un SQL écrit par le modèle qui comptait des lignes ou des participations au lieu de victoires ou de courses.
+class VictoiresArgs(BaseModel):
+    par: Literal["pilote", "ecurie", "nationalite"] = "pilote"
+    circuit: str | None = Field(default=None, max_length=80)
+    grand_prix: str | None = Field(default=None, max_length=80)
+    saison: int | None = Field(default=None, ge=1950, le=2030)
+    saison_min: int | None = Field(default=None, ge=1950, le=2030)
+    saison_max: int | None = Field(default=None, ge=1950, le=2030)
+    nationalite: str | None = Field(default=None, max_length=40)
+    ecurie: str | None = Field(default=None, max_length=80)
+    pilote: str | None = Field(default=None, max_length=80)
+    limite: int = Field(default=5, ge=1, le=20)
+
+
+class GrandsPrixArgs(BaseModel):
+    saison: int | None = Field(default=None, ge=1950, le=2030)
+    saison_min: int | None = Field(default=None, ge=1950, le=2030)
+    saison_max: int | None = Field(default=None, ge=1950, le=2030)
+    ordre: Literal["plus", "moins"] = "plus"
+    limite: int = Field(default=5, ge=1, le=20)
+
+
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+        "décembre"]
+
+
+def date_forms(day: dt.date) -> list[str]:
+    """Écritures d'une date telles qu'elles apparaissent dans les observations (table ou articles en français)."""
+    jour = "1er" if day.day == 1 else str(day.day)
+    return [day.isoformat(), f"{jour} {MOIS[day.month - 1]} {day.year}", f"{day.day} {MOIS[day.month - 1]} {day.year}",
+            day.strftime("%d/%m/%Y")]
+
+
 def spec(name: str, description: str, properties: dict, required: list[str]) -> dict:
     """Fabrique la description d'un outil au format attendu par le modèle."""
     return {"name": name, "description": description,
@@ -64,14 +98,42 @@ TOOL_SPECS = [
          {"query": {"type": "string", "description": "Mots-clés ou question, en français."},
           "season": {"type": "integer", "description": "Optionnel : seulement si la question cite une année précise, ex. 1988."}},
          ["query"]),
-    spec("f1_stats", "Interroge la table des résultats avec UNE requête SQL SELECT (lecture seule). À utiliser pour "
-         "compter, classer, trouver un vainqueur, une date ou une place sur la grille. " + SCHEMA_HELP +
+    spec("classement_victoires", "Compte les VICTOIRES en Grand Prix (requête testée, à préférer au SQL) et renvoie le "
+         "total, le nombre de vainqueurs différents et le classement. Tous les filtres sont optionnels et se combinent. "
+         "Ex. : les pilotes qui ont le plus gagné à Monza → par='pilote', circuit='Monza' ; les écuries les plus "
+         "victorieuses en 1988 → par='ecurie', saison=1988 ; les victoires des pilotes brésiliens entre 1970 et 1979 → "
+         "par='pilote', nationalite='Brazilian', saison_min=1970, saison_max=1979.",
+         {"par": {"type": "string", "enum": ["pilote", "ecurie", "nationalite"],
+                  "description": "Regrouper le classement par pilote, par écurie ou par nationalité."},
+          "circuit": {"type": "string", "description": "Optionnel : partie du nom du circuit, ex. 'Monza'."},
+          "grand_prix": {"type": "string", "description": "Optionnel : partie du nom ANGLAIS du Grand Prix, ex. 'Italian'."},
+          "saison": {"type": "integer", "description": "Optionnel : une seule saison."},
+          "saison_min": {"type": "integer", "description": "Optionnel : première saison incluse."},
+          "saison_max": {"type": "integer", "description": "Optionnel : dernière saison incluse."},
+          "nationalite": {"type": "string", "description": "Optionnel : nationalité du pilote, en anglais, ex. 'Brazilian'."},
+          "ecurie": {"type": "string", "description": "Optionnel : partie du nom de l'écurie, ex. 'Williams'."},
+          "pilote": {"type": "string", "description": "Optionnel : partie du nom du pilote, ex. 'Jim Clark'."},
+          "limite": {"type": "integer", "description": "Nombre de lignes du classement (5 par défaut)."}},
+         []),
+    spec("grands_prix_par_saison", "Compte les Grands Prix (courses) de chaque saison (requête testée, à préférer au SQL). "
+         "Ex. : les saisons qui ont le plus de courses → ordre='plus' ; nombre de courses en 1988 → saison=1988.",
+         {"saison": {"type": "integer", "description": "Optionnel : une seule saison."},
+          "saison_min": {"type": "integer", "description": "Optionnel : première saison incluse."},
+          "saison_max": {"type": "integer", "description": "Optionnel : dernière saison incluse."},
+          "ordre": {"type": "string", "enum": ["plus", "moins"],
+                    "description": "Saisons avec le plus ou le moins de courses d'abord."},
+          "limite": {"type": "integer", "description": "Nombre de saisons affichées (5 par défaut)."}},
+         []),
+    spec("f1_stats", "Interroge la table des résultats avec UNE requête SQL SELECT (lecture seule). À utiliser pour ce que "
+         "les deux outils de comptage ne savent pas faire : trouver un vainqueur, une date, une place sur la grille, "
+         "une date de naissance. " + SCHEMA_HELP +
          " Pour compter des COURSES (et non des lignes), utilise COUNT(DISTINCT doc_id). Exemple : SELECT pilote, COUNT(*) AS "
          "victoires FROM resultats WHERE position = 1 AND circuit LIKE '%Monza%' GROUP BY pilote ORDER BY victoires DESC LIMIT 3",
          {"sql": {"type": "string", "description": "Requête SELECT sur la vue resultats."}}, ["sql"]),
     spec("calculator", "Calcule une expression arithmétique (+ - * / ** et parenthèses). Ex. '51 / 199 * 100'.",
          {"expression": {"type": "string"}}, ["expression"]),
-    spec("days_between", "Nombre de jours entre deux dates au format AAAA-MM-JJ.",
+    spec("days_between", "Nombre de jours entre deux dates au format AAAA-MM-JJ. Les deux dates doivent venir d'une "
+         "observation précédente (table ou article) : cherche-les d'abord.",
          {"date1": {"type": "string", "description": "AAAA-MM-JJ"},
           "date2": {"type": "string", "description": "AAAA-MM-JJ"}}, ["date1", "date2"]),
     spec("final_answer", "Termine en donnant la réponse à l'utilisateur. C'est la SEULE façon de terminer.",
@@ -114,22 +176,28 @@ class Toolbox:
         self.seen_sources: set[str] = set()         # doc_id réellement montrés à l'agent
         self.events: list[str] = []                 # déclenchements des garde-fous, pour les logs
         self.question = ""
+        self.observations: list[str] = []
 
     def reset(self, question: str = "") -> None:
         self.question, self.seen_sources, self.events = question, set(), []
         self.final_sources: list[str] = []
         self.rag_calls = []
+        self.observations: list[str] = []           # v2 : ce que les outils ont renvoyé, pour vérifier les dates
 
     def dispatch(self, name: str, arguments: dict) -> tuple[str, bool]:
         """Valide les arguments puis appelle l'outil ; renvoie (observation, is_error)."""
         handlers = {"search": (SearchArgs, self.search), "f1_stats": (StatsArgs, self.f1_stats),
+                    "classement_victoires": (VictoiresArgs, self.classement_victoires),
+                    "grands_prix_par_saison": (GrandsPrixArgs, self.grands_prix_par_saison),
                     "calculator": (CalculatorArgs, self.calculator), "days_between": (DaysArgs, self.days_between),
                     "final_answer": (FinalArgs, self.final_answer)}
         if name not in handlers:
             return f"Outil inconnu : « {name} ». Outils disponibles : {', '.join(handlers)}.", True
         model, handler = handlers[name]
         try:
-            return handler(model.model_validate(arguments)), False
+            observation = handler(model.model_validate(arguments))
+            self.observations.append(observation)
+            return observation, False
         except ValidationError as err:
             first = err.errors()[0]
             return f"Arguments invalides pour {name} : {'.'.join(map(str, first['loc']))} : {first['msg']}", True
@@ -182,10 +250,75 @@ class Toolbox:
         lines = [" | ".join(columns)] + [" | ".join(str(v) for v in row) for row in rows]
         return "\n".join(lines)
 
+    @staticmethod
+    def query_table(sql: str, params: list) -> list[tuple]:
+        """Exécute une requête écrite par nous, avec des paramètres liés (jamais de texte du modèle dans le SQL)."""
+        con = sqlite3.connect(f"file:{config.DB_PATH}?mode=ro", uri=True)
+        try:
+            return con.execute(sql, params).fetchall()
+        finally:
+            con.close()
+
+    def classement_victoires(self, args: VictoiresArgs) -> str:
+        """Total des victoires, nombre de vainqueurs différents et classement, avec des filtres optionnels."""
+        clauses, params, filtres = ["position = 1"], [], []
+        for column, value, label in [("circuit", args.circuit, "circuit"), ("grand_prix", args.grand_prix, "Grand Prix"),
+                                     ("nationalite", args.nationalite, "nationalité"), ("ecurie", args.ecurie, "écurie"),
+                                     ("pilote", args.pilote, "pilote")]:
+            if value:
+                clauses.append(f"{column} LIKE ?")                       # nom de colonne fixé par nous, valeur liée
+                params.append(f"%{value.strip()}%")
+                filtres.append(f"{label} contient « {value.strip()} »")
+        for column, op, value, label in [("saison", "=", args.saison, "saison"),
+                                         ("saison", ">=", args.saison_min, "à partir de"),
+                                         ("saison", "<=", args.saison_max, "jusqu'à")]:
+            if value is not None:
+                clauses.append(f"saison {op} ?")
+                params.append(value)
+                filtres.append(f"{label} {value}")
+        where = " AND ".join(clauses)
+        total, pilotes, ecuries = self.query_table(
+            f"SELECT COUNT(*), COUNT(DISTINCT pilote), COUNT(DISTINCT ecurie) FROM resultats WHERE {where}", params)[0]
+        self.seen_sources.add("table")
+        contexte = ", ".join(filtres) if filtres else "toutes les courses depuis 1950"
+        if not total:
+            return (f"0 victoire trouvée ({contexte}). Vérifie les valeurs : noms des Grands Prix et nationalités en "
+                    "anglais (ex. 'Italian', 'Brazilian'), ou un nom plus court.")
+        group = {"pilote": "pilote", "ecurie": "ecurie", "nationalite": "nationalite"}[args.par]
+        rows = self.query_table(f"SELECT {group}, COUNT(*) AS v FROM resultats WHERE {where} "
+                                f"GROUP BY {group} ORDER BY v DESC, {group} LIMIT ?", params + [args.limite])
+        lignes = [f"{rang}. {nom} : {n} victoire{'s' if n > 1 else ''}" for rang, (nom, n) in enumerate(rows, start=1)]
+        return (f"Victoires ({contexte}) : {total} victoires au total, {pilotes} pilotes vainqueurs différents, "
+                f"{ecuries} écuries victorieuses différentes.\nClassement par {args.par} :\n" + "\n".join(lignes))
+
+    def grands_prix_par_saison(self, args: GrandsPrixArgs) -> str:
+        """Nombre de Grands Prix (courses distinctes) par saison."""
+        clauses, params = [], []
+        for op, value in [("=", args.saison), (">=", args.saison_min), ("<=", args.saison_max)]:
+            if value is not None:
+                clauses.append(f"saison {op} ?")
+                params.append(value)
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        sens = "DESC" if args.ordre == "plus" else "ASC"
+        rows = self.query_table(f"SELECT saison, COUNT(DISTINCT doc_id) AS n, MIN(date), MAX(date) FROM resultats {where} "
+                                f"GROUP BY saison ORDER BY n {sens}, saison DESC LIMIT ?", params + [args.limite])
+        self.seen_sources.add("table")
+        if not rows:
+            return "Aucune saison trouvée avec ces filtres (la table couvre 1950 à 2026)."
+        lignes = [f"{saison} : {n} Grands Prix (du {debut} au {fin})" for saison, n, debut, fin in rows]
+        return "Nombre de Grands Prix par saison :\n" + "\n".join(lignes)
+
     def calculator(self, args: CalculatorArgs) -> str:
         return str(round(safe_eval(args.expression), 6))
 
     def days_between(self, args: DaysArgs) -> str:
+        # v2 : en v1, l'agent a calculé un âge avec une date inventée (q23). Chaque date doit apparaître dans la
+        # question ou dans une observation précédente, sous l'une de ses écritures habituelles.
+        vu = " ".join([self.question, *self.observations]).lower()
+        for day in (args.date1, args.date2):
+            if not any(form.lower() in vu for form in date_forms(day)):
+                raise ValueError(f"la date {day.isoformat()} n'apparaît dans aucune observation : cherche-la d'abord "
+                                 "(f1_stats, colonnes date ou date_naissance, ou search)")
         return f"{abs((args.date2 - args.date1).days)} jours"
 
     def final_answer(self, args: FinalArgs) -> str:
