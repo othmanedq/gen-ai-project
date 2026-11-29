@@ -71,7 +71,7 @@ uv run python eval/run_eval.py --questions eval/golden.jsonl --out eval/
 
 Écrit `eval/results.jsonl` (par question : réponse, sources citées, documents retrouvés, tokens
 d'entrée et de sortie, latence, appels d'outils, raison d'arrêt), `eval/results_summary.json` et les
-traces complètes dans `eval/logs/results_traces.jsonl`. Environ 25 minutes pour les 40 questions.
+traces complètes dans `eval/logs/results_traces.jsonl`. Environ 15 minutes pour les 40 questions sur un portable de 8 Go (13 min 17 s pour le run de contrôle).
 Avant de lancer quoi que ce soit, le script vérifie que l'index, les documents pièges et le modèle
 sont présents, et indique la commande à lancer sinon.
 
