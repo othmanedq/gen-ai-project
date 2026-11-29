@@ -338,8 +338,9 @@ contexte**. Le RAG et l'aiguilleur demandent 4 096 tokens (`NUM_CTX`), l'agent 8
 modèle compris) : le nombre exact de rechargements dus au générateur pendant le run final n'est
 pas isolé. Sur le chemin agent, chaque appel à l'outil
 `search` (qui passe par le RAG) provoque donc deux rechargements. Une seule taille de contexte
-pour tous les appels supprimerait ces rechargements ; nous ne l'avons pas appliquée, parce que le
-système était gelé avant le run final, et le gain n'est pas mesuré.
+pour tous les appels supprime ces rechargements. Elle n'était pas dans la version évaluée, gelée
+avant le run final. Elle est appliquée dans la version livrée (section 9) : elle ne change aucune
+des 40 réponses, et la médiane du chemin agent passe de 22,3 s à 12,8 s.
 
 ## 6. Sécurité
 
@@ -522,9 +523,11 @@ Ce que le système fait encore mal ou ne garantit pas, avec la preuve et ce qui 
 
 ### Exploitation
 
-- **Lenteur** : 18,5 s de médiane et jusqu'à 299 s par question sur un portable de 8 Go, en partie
-  à cause des rechargements du modèle (section 5).
-- **Fiabilité du serveur de modèle** : une erreur 500 d'Ollama pendant le run final (q22).
+- **Lenteur** : sur un portable de 8 Go, la version livrée met 14,7 s de médiane et jusqu'à 147 s
+  par question. La version évaluée mettait 18,5 s et jusqu'à 299 s, à cause des rechargements du
+  modèle (sections 5 et 9).
+- **Fiabilité du serveur de modèle** : q22 échoue à chaque passage sur une erreur 500 d'Ollama,
+  que le nouvel essai ne corrige pas (section 7).
 - **Un seul processus** peut ouvrir l'index Qdrant local, et la mémoire ne permet pas de faire
   tourner l'évaluation et le juge en même temps.
 
