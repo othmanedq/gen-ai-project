@@ -34,7 +34,7 @@ régler le système sur les questions qui servent à le mesurer.
 
 | Ce qui n'allait pas | Preuve en v1 | Correction v2 | Effet mesuré |
 |---|---|---|---|
-| Le modèle était rechargé à chaque changement de taille de contexte (4 096 pour le RAG, 8 192 pour l'agent) | Journal d'Ollama, latence jusqu'à 299 s | Une seule taille, 8 192 (`3c2a4bb`) | *en cours de mesure* |
+| Le modèle était rechargé à chaque changement de taille de contexte (4 096 pour le RAG, 8 192 pour l'agent) | Journal d'Ollama, latence jusqu'à 299 s | Une seule taille, 8 192 (`3c2a4bb`) | Sur les 30 questions de réglage, réponses **identiques mot pour mot** à la v1 ; temps total 879 s → 590 s (−33 %), médiane 18,4 s → 15,0 s, moyenne du chemin agent 40,4 s → 24,0 s, maximum 287 s → 157 s (`eval/runs/v2_contexte`) |
 | Une erreur du serveur Ollama faisait perdre la question | q22 du run final | Un nouvel essai automatique sur une erreur 5xx (`a0e6019`) | |
 | Le SQL écrit par le modèle comptait des lignes ou des participations au lieu de victoires | q16, q20 en réglage (et q18, q09 tenues à l'écart) | Outils `classement_victoires` et `grands_prix_par_saison`, requêtes écrites et testées par nous (`3eae639`) | *en attente* |
 | L'agent calculait un écart avec une date inventée | q23 en réglage | `days_between` refuse une date absente des observations (`3eae639`) | *en attente* |
