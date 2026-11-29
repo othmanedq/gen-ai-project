@@ -72,6 +72,12 @@ appliqués avant le classement, dans BM25 comme dans Qdrant.
 
 ## 5. Résultats sur les 18 questions de réglage
 
+Ces chiffres viennent de `eval/retrieval_dev_summary.json`, mesurés sur l'index **sans** les deux
+documents pièges, ajoutés plus tard pour tester les garde-fous. Sur l'index déployé, avec les
+pièges (`eval/retrieval_dev_avec_pieges_summary.json`, repris dans `eval/EVALUATION.md`,
+section 2), le Recall@5 ne change dans aucun mode. Le MRR du mode retenu passe de 0,745 à 0,708,
+et le rerank prend 1,7 s par question au lieu de 3,3 s.
+
 | Chunks | Mode | Recall@5 | MRR | nDCG@5 | Temps |
 |---|---|---|---|---|---|
 | Simple | BM25 | 0,833 | 0,627 | 0,651 | 0,04 s |
@@ -110,7 +116,9 @@ Ce qu'on en retient :
 
 ## 6. Résultats sur les 7 questions tenues à l'écart
 
-Lancé une seule fois, après tous les réglages, et sans rien modifier ensuite.
+Lancé une seule fois, après tous les réglages. La recherche n'a pas été modifiée ensuite : les deux
+changements de la version livrée (taille de contexte et nouvel essai, `eval/EVALUATION.md`,
+section 9) ne concernent que le modèle de langage.
 
 | Mode (chunks contexte) | Recall@5 | MRR | nDCG@5 |
 |---|---|---|---|
@@ -129,8 +137,8 @@ signale comme limite.
 
 | Question | Ce qui se passe | Cause |
 |---|---|---|
-| **q14** « Brabham-aspirateur » (écart) | BM25 et l'hybride mettent le bon Grand Prix (Suède 1978) **en 1re position**. Le rerank le fait sortir du top 5 et remonte l'article sur Jack Brabham | Le reranker, entraîné sur des questions-réponses génériques traduites (mMARCO), ne connaît pas le surnom « aspirateur » et se fie au nom « Brabham » |
-| **q22** jours entre le 1er et le 1000e Grand Prix (écart) | L'hybride trouve le 1000e Grand Prix (Chine 2019), le rerank le perd | Même problème : le reranker préfère des passages de saisons génériques |
+| **q14** « Brabham-aspirateur » (écart) | BM25 et l'hybride mettent le bon Grand Prix (Suède 1978) **en 1re position**. Le rerank le fait sortir du top 5 et remonte l'article sur Jack Brabham | Hypothèse, non vérifiée : le reranker, entraîné sur des questions-réponses génériques traduites (mMARCO), ne connaîtrait pas le surnom « aspirateur » et se fierait au nom « Brabham » |
+| **q22** jours entre le 1er et le 1000e Grand Prix (écart) | L'hybride trouve le 1000e Grand Prix (Chine 2019), le rerank le perd | Hypothèse, non vérifiée : le reranker préférerait des passages de saisons génériques |
 | **q24** Grand Prix après le Crashgate (réglage) | Ici le rerank **aide** : le bon document passe du 4e au 1er rang (MRR de 0,25 à 1) | Le cross-encoder comprend le lien entre « Crashgate » et Singapour 2008 |
 | **q29** Grand Prix de France le plus récent (réglage) | Aucun mode ne trouve 2022 | « Le plus récent » est une notion de date, pas de mots : c'est la table SQL qui doit répondre (aiguilleur vers l'agent) |
 | **q09** plus jeune vainqueur (écart) | Aucun mode ne trouve le bon document | Superlatif sur tout l'historique : c'est un calcul, pas une recherche |
