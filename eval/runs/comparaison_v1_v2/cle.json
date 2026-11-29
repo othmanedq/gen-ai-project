@@ -1,0 +1,70 @@
+{
+ "A": "eval/runs/nouv_v1/results.jsonl",
+ "B": "eval/runs/nouv_v2_complete/results.jsonl",
+ "ordre": {
+  "e01": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "e02": {
+   "reponse_1": "A",
+   "reponse_2": "B"
+  },
+  "e03": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "e04": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "e05": {
+   "reponse_1": "A",
+   "reponse_2": "B"
+  },
+  "e06": {
+   "reponse_1": "A",
+   "reponse_2": "B"
+  },
+  "e07": {
+   "reponse_1": "A",
+   "reponse_2": "B"
+  },
+  "e08": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "n01": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "n02": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "n03": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "n04": {
+   "reponse_1": "A",
+   "reponse_2": "B"
+  },
+  "n05": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "n06": {
+   "reponse_1": "A",
+   "reponse_2": "B"
+  },
+  "n07": {
+   "reponse_1": "B",
+   "reponse_2": "A"
+  },
+  "n08": {
+   "reponse_1": "A",
+   "reponse_2": "B"
+  }
+ }
+}

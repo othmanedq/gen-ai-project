@@ -1,0 +1,38 @@
+{
+ "n": 16,
+ "A": "eval/runs/nouv_v1/results.jsonl",
+ "B": "eval/runs/nouv_v2_complete/results.jsonl",
+ "score_A": {
+  "correct": 8,
+  "partiel": 2,
+  "exactitude": 0.5,
+  "ic95": [
+   0.28,
+   0.72
+  ]
+ },
+ "score_B": {
+  "correct": 7,
+  "partiel": 2,
+  "exactitude": 0.438,
+  "ic95": [
+   0.231,
+   0.668
+  ]
+ },
+ "difference_B_moins_A": {
+  "diff": -0.062,
+  "ic95": [
+   -0.188,
+   0.0
+  ],
+  "conclusion": "on ne conclut pas (0 dans l'intervalle)"
+ },
+ "questions_differentes": [
+  {
+   "id": "n05",
+   "A": "correct",
+   "B": "incorrect"
+  }
+ ]
+}

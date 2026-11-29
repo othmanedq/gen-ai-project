@@ -1,0 +1,49 @@
+{
+ "started_at": "2026-11-29T21:32:33",
+ "questions_file": "/Users/Othmane/Library/Mobile Documents/com~apple~CloudDocs/Albert School/Master/Generative AI/project/f1-rag.nosync/eval/nouvelles_questions.jsonl",
+ "split": "all",
+ "git_commit": "7cb5c19db0a36eb407529801e71d029eeb848775",
+ "git_dirty": false,
+ "generator": "qwen2.5:3b",
+ "generator_digest": "357c53fb659c",
+ "n_questions": 16,
+ "stop_reasons": {
+  "final_answer": 16
+ },
+ "routes": {
+  "rag": 9,
+  "agent": 7
+ },
+ "abstentions": 1,
+ "latency_s": {
+  "median": 18.4,
+  "mean": 17.8,
+  "max": 24.58
+ },
+ "tokens": {
+  "in_total": 42702,
+  "out_total": 2678,
+  "per_question_mean": 2836
+ },
+ "tool_calls": {
+  "total": 23,
+  "errors": 0
+ },
+ "cost": {
+  "real_eur": 0.0,
+  "theoretical_usd": 0.0561,
+  "reference_price_per_mtok_usd": {
+   "input": 1.0,
+   "output": 5.0
+  }
+ },
+ "retrieval": {
+  "questions_with_gold_and_search": 8,
+  "gold_retrieved": 0.875,
+  "gold_cited": 0.5
+ },
+ "models": {
+  "embeddings": "intfloat/multilingual-e5-small",
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+ }
+}

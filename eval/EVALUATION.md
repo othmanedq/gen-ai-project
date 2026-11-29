@@ -575,7 +575,31 @@ qui est attendu. Une question de récit, q14, passe de 16 s à 77 s sans que nou
 cause. q22 échoue toujours (section 7).
 
 **Ailleurs, aucune réponse ne change non plus.** Sur les 10 attaques, la version livrée donne les
-20 mêmes réponses que la version évaluée (`eval/runs/v2_legere_attaques`). Sur les 16 questions
-nouvelles écrites pour comparer les versions, elle donne aussi les 16 mêmes réponses. Les notes à
-l'aveugle de ces 16 questions sont *en attente*.
+20 mêmes réponses que la version évaluée (`eval/runs/v2_legere_attaques`).
+
+### 16 questions nouvelles, notées à l'aveugle
+
+Pour comparer les versions sans réutiliser des questions déjà lues, Eyal et Elie ont écrit
+16 questions le 29 novembre (`eval/nouvelles_questions.jsonl`), avec des réponses de référence
+vérifiées comme celles du golden set. Chaque version les a passées une seule fois. Les réponses
+ont été notées par Noa (n01 à n08) et Eyal (e01 à e08) sur une fiche qui ne disait pas quelle
+version avait produit quelle réponse (`eval/runs/comparaison_v1_v2/`). Personne n'a noté ses
+propres questions. La version livrée donne les 16 mêmes réponses que la version évaluée.
+
+| | Correctes | Partielles | Exactitude (IC 95 %) |
+|---|---|---|---|
+| Version évaluée et version livrée | 8 / 16 | 2 | 50 % [28 ; 72] |
+| v2 complète (écartée) | 7 / 16 | 2 | 44 % [23 ; 67] |
+
+La différence n'est pas significative : −6 points, avec un intervalle de [−19 ; 0] par bootstrap
+apparié. Une seule question change de verdict, n05 (« combien de Grands Prix Max Verstappen
+a-t-il gagnés en 2023 ? »). Elle est juste en v1 et fausse en v2 complète, qui n'utilise pas ses
+nouveaux outils et écrit une requête sans filtre sur le pilote : elle compte les 22 courses de la
+saison. Les outils de comptage n'ont servi que sur n04, e04 et e05, que la v1 réussissait déjà.
+
+Ces 16 questions confirment le profil du système livré, avec un score proche du 19 / 40 du golden
+set. Les comptages passent (n04, n05, e04, e05, e06). Les échecs ont trois causes :
+- des récits qui répondent à côté (n01, n03, e02) ;
+- une question hors sujet acceptée au lieu d'être refusée (e07, une course de MotoGP) ;
+- deux fausses prémisses non corrigées (n08, e08).
 
