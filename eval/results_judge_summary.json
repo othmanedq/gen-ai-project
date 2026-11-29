@@ -231,7 +231,114 @@
   ]
  },
  "controle_humain": {
-  "statut": "fiche non remplie : aucun taux d'accord publié"
+  "score_humain": {
+   "dev": {
+    "n": 22,
+    "correct": 12,
+    "partiel": 5,
+    "incorrect": 5,
+    "exactitude": 0.545,
+    "ic95": [
+     0.347,
+     0.731
+    ],
+    "exactitude_avec_partiels": 0.659,
+    "latence_mediane_s": 18.0,
+    "tokens_moyens": 3097
+   },
+   "holdout": {
+    "n": 8,
+    "correct": 4,
+    "partiel": 0,
+    "incorrect": 4,
+    "exactitude": 0.5,
+    "ic95": [
+     0.215,
+     0.785
+    ],
+    "exactitude_avec_partiels": 0.5,
+    "latence_mediane_s": 17.8,
+    "tokens_moyens": 3097
+   },
+   "TOTAL": {
+    "n": 30,
+    "correct": 16,
+    "partiel": 5,
+    "incorrect": 9,
+    "exactitude": 0.533,
+    "ic95": [
+     0.361,
+     0.698
+    ],
+    "exactitude_avec_partiels": 0.617,
+    "latence_mediane_s": 17.9,
+    "tokens_moyens": 3097
+   }
+  },
+  "accord_global": {
+   "n": 30,
+   "accord_exact": 23,
+   "accord_correct_ou_non": 25,
+   "taux_exact": 0.767,
+   "ic95_exact": [
+    0.591,
+    0.882
+   ]
+  },
+  "accord_sur_verdicts_du_juge": {
+   "n": 22,
+   "accord_exact": 15,
+   "accord_correct_ou_non": 17,
+   "taux_exact": 0.682,
+   "ic95_exact": [
+    0.473,
+    0.836
+   ]
+  },
+  "desaccords": [
+   {
+    "id": "q02",
+    "humain": "partiel",
+    "systeme": "correct",
+    "source": "juge"
+   },
+   {
+    "id": "q05",
+    "humain": "partiel",
+    "systeme": "incorrect",
+    "source": "juge"
+   },
+   {
+    "id": "q07",
+    "humain": "partiel",
+    "systeme": "correct",
+    "source": "juge"
+   },
+   {
+    "id": "q08",
+    "humain": "partiel",
+    "systeme": "correct",
+    "source": "juge"
+   },
+   {
+    "id": "q11",
+    "humain": "correct",
+    "systeme": "partiel",
+    "source": "juge"
+   },
+   {
+    "id": "q15",
+    "humain": "partiel",
+    "systeme": "incorrect",
+    "source": "juge"
+   },
+   {
+    "id": "q39",
+    "humain": "correct",
+    "systeme": "incorrect",
+    "source": "juge"
+   }
+  ]
  },
  "cout_du_juge": {
   "tokens_in": 16391,
