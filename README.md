@@ -59,9 +59,18 @@ Une fois les modèles téléchargés, `HF_HUB_OFFLINE=1` devant les commandes é
 ## Utilisation
 
 ```bash
+uv run python scripts/assistant_ask.py "Combien de Grands Prix Michael Schumacher a-t-il gagnés en carrière ?"   # assistant complet
 uv run python scripts/ask.py "Qu'est-ce que le Crashgate ?"                       # RAG seul
 uv run python scripts/agent_ask.py "Combien de jours séparent la première et la dernière victoire d'Alain Prost ?"
 ```
+
+`scripts/assistant_ask.py` suit le même chemin que l'évaluation : garde-fou d'entrée, aiguilleur,
+puis RAG ou agent. Il affiche le chemin choisi, chaque étape et la réponse.
+
+**Démo.** `demo/index.html` s'ouvre dans un navigateur, sans connexion : la page rejoue quatre
+réponses enregistrées du système (`eval/runs/dev_apres`), avec leur trace, leurs sources et leur
+coût. Les touches 1 à 4 lancent les exemples. Pour une question posée en direct, utiliser
+`scripts/assistant_ask.py` ci-dessus.
 
 ## Évaluation
 
