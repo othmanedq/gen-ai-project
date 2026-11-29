@@ -241,7 +241,7 @@ pre.obs { border: 1px solid var(--rule); color: var(--ink); }
     <form class="ask" id="form">
       <label for="question">Votre question</label>
       <div class="ask-line">
-        <textarea id="question" rows="2" placeholder="Par exemple&#8239;: qui a gagné le Grand Prix d'Italie 1988&#8239;?"></textarea>
+        <textarea id="question" rows="2" placeholder="Par exemple&#8239;: qui a gagné le Grand Prix d'Allemagne 2000, et depuis quelle place&#8239;?"></textarea>
         <button type="submit" id="demander">Demander</button>
       </div>
       <div class="examples">
@@ -735,7 +735,7 @@ function notesSysteme() {
         h("li", {}, h("span", { class: "n" }, fmtEntier(s.n_articles)), "articles de Wikipédia en français, CC BY-SA 4.0"),
         h("li", {}, h("span", { class: "n" }, fmtEntier(s.n_resultats)), "résultats de course Jolpica F1, CC BY-NC-SA 4.0"))),
     h("section", {}, h("h2", {}, "Coût théorique"),
-      h("p", {}, `Tarif de référence de la configuration : ${fmtTarif(s.tarif_mtok.input)} par million de tokens en entrée, ${fmtTarif(s.tarif_mtok.output)} en sortie.`)));
+      h("p", {}, `Tarif public de Claude Haiku 4.5 (Anthropic, relevé le 29 novembre 2026) : ${fmtTarif(s.tarif_mtok.input)} par million de tokens en entrée, ${fmtTarif(s.tarif_mtok.output)} en sortie. Le coût est un ordre de grandeur : nos tokens sont comptés par le tokenizer de Qwen.`)));
 }
 
 function boutonsExemples() {
