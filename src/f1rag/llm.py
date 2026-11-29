@@ -49,8 +49,16 @@ class OllamaClient:
         if json_schema:
             body["format"] = json_schema
         start = time.perf_counter()
-        response = requests.post(f"{self.host}/api/chat", json=body, timeout=600)
-        response.raise_for_status()
+        for attempt in range(2):                      # v2 : un seul nouvel essai si le serveur Ollama échoue
+            try:
+                response = requests.post(f"{self.host}/api/chat", json=body, timeout=600)
+                response.raise_for_status()
+                break
+            except (requests.ConnectionError, requests.HTTPError) as err:
+                status = getattr(err.response, "status_code", None)
+                if attempt == 1 or (status is not None and status < 500):
+                    raise                             # erreur du client (4xx) ou deuxième échec : on abandonne
+                time.sleep(2)                         # erreur 5xx ou connexion coupée (q22 du run final v1)
         data = response.json()
         message = data.get("message", {})
         calls = [{"name": call["function"]["name"], "arguments": call["function"].get("arguments") or {}}
