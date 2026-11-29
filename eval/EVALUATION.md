@@ -89,7 +89,7 @@ nous ne concluons pas.
 
 Les générations sont faites à température 0 avec une graine fixe : relancé sur une autre machine,
 le run dev de référence a redonné la même réponse pour 29 questions sur 30 (seule q10 diffère),
-par rapport au run fait avant la reprise du projet (`eval/assistant_dev.jsonl`). Répéter trois fois
+par rapport au premier run de référence (`eval/assistant_dev.jsonl`). Répéter trois fois
 chaque run n'aurait donc presque rien appris ; nous avons plutôt comparé des variantes.
 
 Matériel : MacBook M1, 8 Go de mémoire. Embeddings et reranking sur le processeur, modèle de

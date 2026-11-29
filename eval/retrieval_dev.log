@@ -1,43 +1,0 @@
-W1118 13:37:59.082000 9538 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-18 questions avec documents de référence (split : dev)
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6632.87it/s]
-Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 12203.86it/s]
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14509.88it/s]
-Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7863.51it/s]
-
-=== Moyennes par variante et par mode ===
-                        recall@5    mrr  ndcg@5  latency_s
-variant  mode                                             
-simple   bm25              0.833  0.627   0.651      0.043
-         dense             0.583  0.576   0.552      0.040
-         hybrid            0.806  0.786   0.764      0.046
-         hybrid_rerank     0.861  0.658   0.686      1.815
-contexte bm25              0.889  0.715   0.738      0.114
-         dense             0.639  0.632   0.617      0.252
-         hybrid            0.833  0.725   0.726      0.075
-         hybrid_rerank     0.889  0.745   0.753      3.330
-
-=== Recall@5 par type de question (chunks « contexte ») ===
-mode            bm25  dense  hybrid  hybrid_rerank
-type                                              
-multi_etapes    0.83   0.33    0.50           0.83
-piege           1.00   1.00    1.00           1.00
-simple          1.00   0.75    1.00           1.00
-terme_rare      0.83   0.50    0.83           0.83
-texte_et_table  0.50   0.50    0.50           0.50
-
-=== Différences de nDCG@5 (bootstrap apparié, IC à 95 %) ===
-contexte/hybrid_rerank − contexte/bm25 : +0.015  [-0.121 ; +0.149]  → on ne conclut pas (0 dans l'intervalle)
-contexte/hybrid_rerank − contexte/dense : +0.135  [-0.076 ; +0.361]  → on ne conclut pas (0 dans l'intervalle)
-contexte/hybrid_rerank − contexte/hybrid : +0.026  [-0.134 ; +0.202]  → on ne conclut pas (0 dans l'intervalle)
-contexte/hybrid − contexte/bm25 : -0.011  [-0.128 ; +0.098]  → on ne conclut pas (0 dans l'intervalle)
-contexte/hybrid_rerank − simple/hybrid_rerank : +0.067  [-0.047 ; +0.208]  → on ne conclut pas (0 dans l'intervalle)
-
-=== Questions où il manque un document de référence (contexte / hybrid_rerank) ===
- id           type  recall@5                                                                  retrieved
-q15     terme_rare       0.5 [SAISON-1976, SAISON-1977, PILOTE-peterson, PILOTE-depailler, SAISON-1978]
-q24   multi_etapes       0.5               [GP-2008-15, GP-2013-12, GP-2026-07, GP-1961-05, GP-2021-14]
-q29 texte_et_table       0.0               [GP-2021-07, GP-2018-08, GP-2008-08, GP-1986-08, GP-1987-06]
-
-Résultats écrits dans retrieval_dev_details.jsonl et retrieval_dev_summary.json

@@ -142,7 +142,7 @@ signale comme limite.
 | **q24** Grand Prix après le Crashgate (réglage) | Ici le rerank **aide** : le bon document passe du 4e au 1er rang (MRR de 0,25 à 1) | Le cross-encoder comprend le lien entre « Crashgate » et Singapour 2008 |
 | **q29** Grand Prix de France le plus récent (réglage) | Aucun mode ne trouve 2022 | « Le plus récent » est une notion de date, pas de mots : c'est la table SQL qui doit répondre (aiguilleur vers l'agent) |
 | **q09** plus jeune vainqueur (écart) | Aucun mode ne trouve le bon document | Superlatif sur tout l'historique : c'est un calcul, pas une recherche |
-| **q15** Tyrrell à six roues (réglage) | Recall de 0,5 alors que le système trouve la bonne saison en 1er | Les documents de référence sont trop étroits : d'autres articles contiennent aussi la réponse (déjà noté dans PASSATION.md) |
+| **q15** Tyrrell à six roues (réglage) | Recall de 0,5 alors que le système trouve la bonne saison en 1er | Les documents de référence sont trop étroits : d'autres articles contiennent aussi la réponse |
 
 Conclusion : les échecs viennent de trois sources différentes, (1) le reranker sur les surnoms et
 termes rares, (2) des questions qui relèvent du calcul et pas de la recherche, (3) des documents de

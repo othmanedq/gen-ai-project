@@ -5,7 +5,7 @@ Il raconte une course en citant ses sources (RAG), il compte et compare grâce �
 résultats (agent avec outils), et il s'abstient quand la réponse n'est pas dans ses données.
 
 Projet du cours Generative AI I (Albert School). Résultats chiffrés : [eval/EVALUATION.md](eval/EVALUATION.md).
-Sources et licences des données : [DATA_SOURCES.md](DATA_SOURCES.md). Historique de reprise du projet : [PASSATION.md](PASSATION.md).
+Sources et licences des données : [DATA_SOURCES.md](DATA_SOURCES.md).
 
 ## En bref
 

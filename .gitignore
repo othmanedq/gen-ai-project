@@ -9,3 +9,4 @@ data/index/
 data/raw/
 data/processed/*.parquet
 project-instructions.pdf
+*.log

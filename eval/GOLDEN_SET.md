@@ -1,6 +1,6 @@
-# Golden set : les 40 questions à relire
+# Golden set : les 40 questions
 
-Fichier de relecture généré depuis `eval/golden.jsonl` (ne pas modifier ici : corriger dans `eval/build_golden.py` puis relancer `python eval/build_golden.py`).
+Version lisible de `eval/golden.jsonl`. La source qui fait foi est `eval/build_golden.py`, qui vérifie chaque réponse avant d'écrire `eval/golden.jsonl`.
 
 Convention `gold_docs` (27 novembre) : une liste vide veut dire « le corpus ne contient pas la réponse » (5 questions hors corpus). Les 10 questions dont la réponse est dans la table de résultats ont `gold_docs = ["table"]`, l'identifiant que l'assistant cite quand il répond avec l'outil SQL. Les métriques de recherche ne portent que sur les vrais documents.
 

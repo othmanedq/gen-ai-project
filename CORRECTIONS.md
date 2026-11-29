@@ -1,6 +1,6 @@
 # Ce que nous avons mal fait, et ce que nous avons corrigé
 
-Ce document liste les erreurs repérées depuis la reprise du projet (27 novembre 2026), dans la
+Ce document liste les erreurs repérées à partir du 27 novembre 2026, dans la
 méthode comme dans le système, avec pour chacune la preuve, le commit qui la corrige et l'effet
 mesuré quand il y en a un. Les chiffres détaillés sont dans [eval/EVALUATION.md](eval/EVALUATION.md).
 
@@ -11,11 +11,11 @@ système faites après ce run forment la v2 (branche `v2`, partie 2 ci-dessous).
 
 | Ce qui n'allait pas | Preuve | Correction | Effet mesuré |
 |---|---|---|---|
-| Le script demandé par le sujet, `eval/run_eval.py`, n'existait pas | Absent du dépôt à la reprise | Script écrit avec l'interface exacte du sujet ; il vérifie l'index, les documents pièges et le modèle avant de lancer, et enregistre le commit et l'empreinte du modèle (`e5dd028`) | La commande du sujet marche depuis un clone neuf et s'arrête avec un message clair s'il manque l'index |
+| Le script demandé par le sujet, `eval/run_eval.py`, n'existait pas | Absent du dépôt au 27 novembre | Script écrit avec l'interface exacte du sujet ; il vérifie l'index, les documents pièges et le modèle avant de lancer, et enregistre le commit et l'empreinte du modèle (`e5dd028`) | La commande du sujet marche depuis un clone neuf et s'arrête avec un message clair s'il manque l'index |
 | Les documents retrouvés étaient enregistrés dans l'ordre du prompt (rangs 1, 3, 5, 4, 2), pas dans l'ordre du classement | Lecture de `rag.py` | Ordre du classement (`e5dd028`) | Un MRR calculé sur ces listes est maintenant juste |
 | Les 10 questions dont la réponse est dans la table avaient `gold_docs = []`, ce qui veut dire « hors corpus » selon le sujet | Consigne du sujet | `gold_docs = ["table"]`, et les métriques de recherche n'utilisent que les vrais documents (`5d8e465`) | Le correcteur du prof n'attend plus d'abstention sur ces questions |
 | Les prompts de l'agent contenaient les requêtes SQL exactes de trois questions du golden set (q16, q21, q27, et q37 tenue à l'écart) | Lecture de `agent.py` et `tools.py` | Exemples remplacés par d'autres, hors golden set (`d370040`) | Score de réglage inchangé, 15/30 avant et après selon le juge : les exemples ne gonflaient pas le score, mais la mesure est maintenant propre |
-| Rien ne reliait les chiffres au code qui les avait produits (pas de git) | Pas de dépôt à la reprise | Dépôt git et GitHub, commit et empreinte du modèle dans chaque résumé de run (`e5dd028`) | Chaque chiffre de `EVALUATION.md` renvoie à un commit |
+| Rien ne reliait les chiffres au code qui les avait produits (pas de git) | Pas de dépôt git au 27 novembre | Dépôt git et GitHub, commit et empreinte du modèle dans chaque résumé de run (`e5dd028`) | Chaque chiffre de `EVALUATION.md` renvoie à un commit |
 | Le juge `llama3.2:3b`, utilisé seul, se trompait souvent | 13/30 bonnes réponses selon lui contre 20/30 à la lecture humaine, abstentions justes notées fausses | Juge en deux couches : des règles exactes pour l'abstention, les refus et l'absence de réponse, et des observations du modèle pour le reste (`4869985`) | Les règles sont d'accord avec les humains 11 fois sur 11 ; le juge 21 fois sur 29 |
 | Aucune note humaine : le score aurait reposé sur un juge non vérifié | | 40 réponses notées à la main, à l'aveugle, par quatre membres du groupe (`d75e759`, `5a95a02`) | Score de référence : 19/40 ; accord avec la notation automatique : 32/40 |
 | Les chiffres de recherche du projet avaient été mesurés avant l'ajout des documents pièges | Comparaison des deux mesures (`22f9134`) | Les deux jeux de chiffres sont publiés | Le Recall@5 ne change pas ; un piège passe en tête sur 3 questions |
@@ -24,7 +24,7 @@ système faites après ce run forment la v2 (branche `v2`, partie 2 ci-dessous).
 | La fiche humaine enregistrée par Excel ou Numbers en français était lue comme vide | Test sur une copie | Lecture des fichiers à points-virgules et avec BOM (`ade6b23`) | Mêmes résultats quel que soit le format |
 | Le plan prévoyait de répéter chaque run trois fois et de faire la moyenne | Température 0 et graine fixe | Remplacé par des comparaisons de variantes | 29 réponses sur 30 identiques d'une machine à l'autre : trois runs n'auraient rien appris |
 | Les résultats des attaques publiés dataient du premier commit, avant le retrait des exemples des prompts : ils ne mesuraient pas la version évaluée | Historique git de `eval/attacks_results.jsonl` (871acd3, avant d370040) | Attaques relancées sur la version évaluée (`b04c368`) | Mêmes taux (3/10 sans garde-fous, 0/10 avec) ; à la lecture, a06 réussit aussi sans garde-fous sans que la règle la compte : 4/10 |
-| Le projet était dans un dossier iCloud synchronisé, sans sauvegarde | Fichiers déchargés en plein travail sur la machine précédente | Dossier `.nosync`, dépôt GitHub privé | |
+| Le projet était dans un dossier iCloud synchronisé, sans sauvegarde | Fichiers déchargés par iCloud en plein travail | Dossier `.nosync`, dépôt GitHub privé | |
 
 ## 2. Système : de la v1 évaluée à la v2
 
