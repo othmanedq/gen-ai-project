@@ -319,9 +319,18 @@ deux fois moins de bonnes réponses, et ses erreurs sont plus graves : il repren
 
 - Le **coût réel est nul** : tout tourne sur le portable. Le coût théorique (0,21 $ pour les
   40 questions) est calculé à partir des tokens : (tokens d'entrée × prix d'entrée + tokens de
-  sortie × prix de sortie) / 1 000 000. **Le tarif utilisé, 1 $ et 5 $ par million de tokens, est
-  une valeur d'exemple** : il sera remplacé par un tarif public daté, et le coût recalculé à partir
-  des tokens enregistrés.
+  sortie × prix de sortie) / 1 000 000.
+- **Le tarif est sourcé.** La configuration utilise 1 $ par million de tokens en entrée et 5 $ en
+  sortie. C'est le tarif public de **Claude Haiku 4.5** sur la page des prix d'Anthropic
+  (<https://platform.claude.com/docs/en/about-claude/pricing>, relevée le 29 novembre 2026 ; la
+  page n'indique pas de date). Ces valeurs avaient d'abord été posées comme exemple, et le
+  commentaire de `src/f1rag/config.py` les dit encore « d'exemple » : nous ne l'avons pas modifié,
+  pour ne pas toucher au code livré.
+- **Au tarif de Claude Haiku 5.5**, plus récent, la même page donne 0,10 $ et 0,50 $ par million de
+  tokens pour des prompts de moins de 100 000 tokens. Le run final coûterait alors 0,021 $, dix
+  fois moins (164 486 tokens d'entrée et 9 926 de sortie).
+- Ces montants restent des **ordres de grandeur**. Nos tokens sont comptés par le tokenizer de
+  Qwen, pas par celui de Claude, et un autre modèle n'aurait pas produit les mêmes réponses.
 - L'agent consomme **2,7 fois plus de tokens** que le RAG, car il renvoie toute la conversation au
   modèle à chaque étape, et sa latence a une longue traîne : q24 a tourné 299 s avant de s'arrêter
   au bout de 8 étapes sans réponse.

@@ -247,7 +247,9 @@ des règles, 0 sur 15 après affinage. Fichiers : `eval/attacks.jsonl`, `eval/at
    q16 (« Alonso, 22 victoires à Monaco » : le SQL compte les participations), q20 (« 479 Grands
    Prix en 2025 » : compte les lignes au lieu des courses), q29 (Grand Prix de France le plus récent).
 8. **Coût théorique** : `config.REFERENCE_PRICE_PER_MTOK` contient un tarif d'exemple. Le remplacer
-   par un tarif public vérifié et daté, sans jamais appeler l'API.
+   par un tarif public vérifié et daté, sans jamais appeler l'API. *Fait le 29 novembre 2026 : les
+   valeurs de la configuration sont le tarif public de Claude Haiku 4.5 (`eval/EVALUATION.md`,
+   section 5).*
 
 ### Étape 8 : démo Streamlit
 
