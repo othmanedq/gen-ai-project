@@ -271,8 +271,14 @@ class Toolbox:
     def classement_victoires(self, args: VictoiresArgs) -> str:
         """Total des victoires, nombre de vainqueurs différents et classement, avec des filtres optionnels."""
         clauses, params, filtres = ["position = 1"], [], []
-        for column, value, label in [("circuit", args.circuit, "circuit"), ("grand_prix", args.grand_prix, "Grand Prix"),
-                                     ("nationalite", args.nationalite, "nationalité"), ("ecurie", args.ecurie, "écurie"),
+        # Un lieu donné comme circuit ou comme Grand Prix est cherché dans les deux colonnes (au premier run v2,
+        # l'agent passait « Monaco Grand Prix » dans circuit et obtenait 0 victoire).
+        for value, label in [(args.circuit, "circuit"), (args.grand_prix, "Grand Prix")]:
+            if value:
+                clauses.append("(circuit LIKE ? OR grand_prix LIKE ?)")
+                params += [f"%{value.strip()}%"] * 2
+                filtres.append(f"{label} contient « {value.strip()} »")
+        for column, value, label in [("nationalite", args.nationalite, "nationalité"), ("ecurie", args.ecurie, "écurie"),
                                      ("pilote", args.pilote, "pilote")]:
             if value:
                 clauses.append(f"{column} LIKE ?")                       # nom de colonne fixé par nous, valeur liée
