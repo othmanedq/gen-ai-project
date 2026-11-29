@@ -34,7 +34,9 @@ OLLAMA_HOST = "http://localhost:11434"
 GENERATOR_MODEL = "qwen2.5:3b"                    # générateur et agent
 SMALL_MODEL = "qwen2.5:1.5b"                      # comparaison « petit modèle »
 JUDGE_MODEL = "llama3.2:3b"                       # juge, d'une autre famille que le générateur
-NUM_CTX = 4096                                    # fenêtre de contexte demandée à Ollama
+# v2 : une seule taille de fenêtre pour tous les appels. Ollama recharge le modèle à chaque changement
+# de taille ; en v1, l'alternance 4 096 (RAG, aiguilleur) / 8 192 (agent) le rechargeait sans cesse.
+NUM_CTX = 8192                                    # fenêtre de contexte demandée à Ollama
 MAX_OUTPUT_TOKENS = 500
 ABSTENTION = "Non trouvé dans les archives F1."
 
@@ -48,5 +50,5 @@ REFERENCE_PRICE_PER_MTOK = {"input": 1.00, "output": 5.00}
 AGENT_MAX_ITERATIONS = 8                          # arrêt : trop d'étapes
 AGENT_TOKEN_BUDGET = 30_000                       # arrêt : budget de tokens dépassé (entrée + sortie cumulées)
 AGENT_MAX_ERRORS_IN_A_ROW = 3                     # arrêt : escalade humaine après 3 erreurs d'outil de suite
-AGENT_NUM_CTX = 8192                              # l'agent accumule les observations : fenêtre plus grande
+AGENT_NUM_CTX = NUM_CTX                           # l'agent accumule les observations : même fenêtre que le reste (v2)
 LOG_DIR = ROOT / "eval" / "logs"
