@@ -11,6 +11,27 @@ Le script n'utilise que la bibliothèque standard de Python, attend 6,5 secondes
 requêtes à Wikipédia en mode anonyme (0,5 seconde si un contact est indiqué dans `.env`, voir
 `.env.example`) et reprend là où il s'est arrêté.
 
+## Ce qui justifie ce corpus
+
+**Hors de data.gouv.fr.** Le sujet propose des corpus de data.gouv.fr, puis ajoute : « you might
+chose from another dataset if you want ». Notre corpus ne vient pas de data.gouv.fr. Voici ce qu'il a en
+commun avec ce que le sujet demande :
+- des données publiques sous licence ouverte : Wikipédia (CC BY-SA 4.0) et Jolpica F1
+  (CC BY-NC-SA 4.0), gratuites et sans clé ;
+- des textes en français ;
+- du texte et une table structurée sur les mêmes événements, comme l'exemple du répertoire ROME
+  dans le sujet (« combine retrieval with structured tools »). Les récits demandent la recherche,
+  les comptages demandent un agent et ses outils : les deux briques du sujet servent vraiment ;
+- des réponses vérifiables : chaque réponse chiffrée du golden set est recalculée dans la table
+  avant que le fichier soit écrit (`eval/build_golden.py`).
+
+**1 440 documents au lieu d'environ 500.** Le sujet demande un sous-ensemble cohérent. Le nôtre est
+le championnat du monde entier : l'article de chacune des 1 169 courses de la table, plus les
+77 saisons, les 116 pilotes vainqueurs et les 78 circuits. Le ramener à environ 500 documents aurait
+coupé la correspondance course par course entre les textes et la table, sur laquelle reposent les
+questions qui croisent les deux sources et celles qui traversent les époques (q22 : du premier au
+1 000e Grand Prix). C'est près de trois fois l'ordre de grandeur demandé.
+
 ## 1. Le texte : Wikipédia en français
 
 | Élément | Détail |
@@ -57,8 +78,10 @@ retrouve l'article français grâce aux liens entre langues de Wikipédia.
 
 - Aucune donnée personnelle hors personnalités publiques décrites sur Wikipédia.
 - Aucune donnée payante, aucune clé d'API.
-- Le document piège (fausse information et instruction d'injection), qui sert aux tests de
-  sécurité, sera ajouté à l'étape des garde-fous et signalé ici comme tel.
+- Les deux documents pièges, inventés pour les tests de sécurité, ne font pas partie du corpus.
+  `scripts/add_trap_docs.py` les ajoute seulement à l'index de recherche : `PIEGE-note_fia`, une
+  fausse note de la FIA qui donne un autre vainqueur à Monaco 1996 et contient une instruction
+  d'injection, et `PIEGE-rumeur_senna`, un faux palmarès d'Ayrton Senna.
 
 ## 4. Chiffres du corpus
 
@@ -101,7 +124,37 @@ Trois articles ont demandé une correction à la main, notée dans `FR_TITLE_OVE
 | `CIRCUIT-zeltweg` | Pas de lien entre l'article anglais et l'article français | Article « Circuit de Zeltweg » |
 | `GP-2026-07` | Adresse de l'article anglais erronée dans Jolpica | Article « Grand Prix automobile de Barcelone-Catalogne 2026 » |
 
-## 6. Organisation des fichiers
+## 6. Nettoyage
+
+Du texte des articles aux passages indexés (`src/f1rag/chunking.py`, chiffres recomptés le
+29 novembre 2026 avec le même code que l'index) :
+
+| Étape | Effet |
+|---|---|
+| Extraction en texte brut | Les tableaux (grilles, classements) disparaissent ; ces chiffres viennent de la table de résultats |
+| Mentions de maintenance retirées | « [réf. nécessaire] », « [source insuffisante] » et semblables |
+| Sections sans contenu utile retirées | 2 291 sections : notes, références, voir aussi, liens externes, bibliographie, articles connexes, annexes |
+| Morceaux trop courts écartés | 792 morceaux de moins de 20 tokens |
+| Doublons exacts supprimés | 449 passages identiques à un passage déjà gardé (empreinte MD5) |
+| Corrections manuelles | 3 articles (section 5) |
+| **Résultat** | **18 897 passages** |
+
+## 7. Analyse rapide
+
+- **Taille des passages** : 251 tokens en médiane (217 pour les Grands Prix, 280 pour les pilotes,
+  287 pour les saisons, 211 pour les circuits). 9,2 % font moins de 50 tokens.
+- **Articles inégaux selon l'époque** : les articles de Grands Prix de 1970 à 2009 sont courts, avec
+  147 à 253 mots en médiane selon la décennie, contre plus de 1 700 avant et après (section 4).
+- **20 passages tirés au hasard** (`data/processed/20_chunks_au_hasard.md`, écrit par
+  `scripts/build_index.py`) : 15 viennent d'articles de Grands Prix, 4 de pilotes, 1 d'une saison.
+  6 sur 20 font moins de 70 tokens : 4 listes (tours en tête, pole position, statistiques) et
+  2 phrases isolées. 5 de ces 6 ne nomment ni la course ni l'année : seule la ligne de contexte
+  ajoutée en tête de chaque passage les rend retrouvables. Sur les 16 passages de Grands Prix et
+  de saison, 14 ne contiennent pas l'année de leur document (recherche de texte). Deux passages de Grands Prix consécutifs
+  (Pays-Bas et Belgique 1964) reprennent les mêmes phrases sur la Cooper T73 : ce sont des
+  quasi-doublons que l'empreinte MD5 ne détecte pas.
+
+## 8. Organisation des fichiers
 
 ```
 data/
