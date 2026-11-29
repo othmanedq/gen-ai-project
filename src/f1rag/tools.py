@@ -126,9 +126,10 @@ TOOL_SPECS = [
          []),
     spec("f1_stats", "Interroge la table des résultats avec UNE requête SQL SELECT (lecture seule). À utiliser pour ce que "
          "les deux outils de comptage ne savent pas faire : trouver un vainqueur, une date, une place sur la grille, "
-         "une date de naissance. " + SCHEMA_HELP +
-         " Pour compter des COURSES (et non des lignes), utilise COUNT(DISTINCT doc_id). Exemple : SELECT pilote, COUNT(*) AS "
-         "victoires FROM resultats WHERE position = 1 AND circuit LIKE '%Monza%' GROUP BY pilote ORDER BY victoires DESC LIMIT 3",
+         "une date de naissance. Pour COMPTER des victoires ou des courses, n'utilise pas f1_stats : utilise "
+         "classement_victoires ou grands_prix_par_saison. " + SCHEMA_HELP +
+         " Exemple : SELECT pilote, ecurie, grille FROM resultats WHERE saison = 1988 AND grand_prix LIKE '%Italian%' "
+         "AND position = 1",
          {"sql": {"type": "string", "description": "Requête SELECT sur la vue resultats."}}, ["sql"]),
     spec("calculator", "Calcule une expression arithmétique (+ - * / ** et parenthèses). Ex. '51 / 199 * 100'.",
          {"expression": {"type": "string"}}, ["expression"]),
@@ -248,6 +249,14 @@ class Toolbox:
         if not rows:
             return "0 ligne. Vérifie les valeurs (noms en anglais ? utilise LIKE '%…%')."
         lines = [" | ".join(columns)] + [" | ".join(str(v) for v in row) for row in rows]
+        # v2 : avertissements sur les deux erreurs de SQL les plus fréquentes en v1 (q07, q16, q18, q20).
+        if len(rows) == 1 and all(v in (0, None) for v in rows[0]):
+            lines.append("ATTENTION : le résultat vaut 0 ou est vide. Ce n'est probablement pas la réponse : vérifie "
+                         "les filtres (noms en anglais, ex. 'Italian Grand Prix' ; utilise LIKE '%…%').")
+        if (re.search(r"count\s*\(", args.sql, re.I) and not re.search(r"position\s*=\s*1\b", args.sql, re.I)
+                and re.search(r"victoire|gagn|vainqueur", self.question, re.I)):
+            lines.append("ATTENTION : sans « position = 1 », COUNT compte des participations, pas des victoires. "
+                         "Pour compter des victoires, utilise classement_victoires.")
         return "\n".join(lines)
 
     @staticmethod
