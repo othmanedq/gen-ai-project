@@ -6,7 +6,7 @@ Usage :
     uv run python eval/judge.py --results eval/results.jsonl --agreement eval/results_human.csv   # accord, sans LLM
 
 Pourquoi deux couches (mesuré le 27 novembre sur l'ancien run dev) : en notant tout seul, llama3.2:3b trouvait
-13/30 réponses correctes contre 20/30 à la lecture humaine. Ses erreurs portaient surtout sur des cas qu'un code
+13/30 réponses correctes contre 20/30 à une première lecture humaine, non aveugle. Ses erreurs portaient surtout sur des cas qu'un code
 tranche exactement (abstentions justes notées fausses, « Non trouvé » noté correct, question bloquée jugée sur le
 texte de la question). D'où :
 
